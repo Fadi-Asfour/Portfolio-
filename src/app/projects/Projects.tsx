@@ -10,7 +10,7 @@ import { projectsData } from "./data/projectsData";
 
 // const GITHUB_USERNAME = "lassiecoder";
 
-const ThreeDCard = () => {
+const Projects = () => {
   // const [repoStats, setRepoStats] = useState<{
   //   [key: string]: { stars: number; forks: number };
   // }>({});
@@ -50,17 +50,18 @@ const ThreeDCard = () => {
   // }, []);
 
   return (
-    <div className="max-w-7xl mx-auto px-4 mt-20">
+    // <div className="max-w-7xl mx-auto px-4 mt-20">
+          <section className="  max-w-7xl mx-auto px-4 mt-20" id="certificates">
       <div className="px-4">
         <h2 className="md:text-4xl text-2xl lg:text-4xl font-bold text-left pb-12 text-white">
-          Projects
+          Main Projects
         </h2>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8 sm:gap-3">
         {projectsData.map((item, index) => (
           <div key={index}>
             <CardContainer className="inter-var font-medium">
-              <CardBody className="bg-black relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-black dark:border-white/[0.2] border-white/[0.2] w-auto h-[400px] sm:h-[420px] lg:h-[450px] rounded-xl p-6 border flex flex-col justify-between">
+              <CardBody className="bg-blue relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-blue dark:border-white/[0.3] border-white/[0.2] w-auto ] min-h-[500px] rounded-xl p-6 border flex flex-col justify-between">
                 {/* Title */}
                 <CardItem
                   translateZ="50"
@@ -89,7 +90,16 @@ const ThreeDCard = () => {
                     priority
                   />
                 </CardItem>
-
+                <div className="flex flex-wrap gap-2 mt-4 mb-4">
+                  {item.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1 bg-primary/10 text-primary rounded-full text-sm"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
                 {/* Stats and Button */}
                 <div className="flex justify-between items-center mt-4 text-gray-400 text-sm">
                   {/* {item.projectType !== "work-project" && (
@@ -144,8 +154,8 @@ const ThreeDCard = () => {
           </div>
         ))}
       </div>
-    </div>
+      </section>
   );
 };
 
-export default ThreeDCard;
+export default Projects;

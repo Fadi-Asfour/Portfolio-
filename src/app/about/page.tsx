@@ -33,19 +33,15 @@ const About = () => {
 
         <section className="mb-16">
           <p className="text-lg font-bold text-secondary max-w-3xl mx-auto text-center">
-            {/* I am a software engineer with a passion for Flutter and web
-            development. I have a strong experience in building scalable and
-            efficient applications using Flutter and web technologies. I am
-            always looking for new challenges and opportunities to learn and
-            grow as an Engineer. */}
-            I am a Software Engineer specializing in mobile and web development
-            with Flutter and Next.js, holding a Software Engineering degree from
-            Damascus University. With a high experience, I build scalable, high
-            performance applications, focusing on clean architecture. I have led
-            and contributed to projects like the Freelancing Platform (Kafo) and
-            Blind Care Association Apps. Passionate about Agile methodologies
-            and innovative problem-solving, I am open to new opportunities in
-            Flutter, Next.js and software development.
+            I am a Software Engineer who builds scalable mobile and web systems
+            with Flutter and Next.js, leading teams and applying clean
+            architecture principles to deliver maintainable applications.
+            As a Teaching Assistant and programming instructor, I teach Python,
+            algorithms, machine learning, and web development to students. 
+            I also contribute to academic AI research, including Arabic
+            micro-dialect speech data, and continuously strengthen my
+            problem-solving skills through competitive programming and ICPC
+            competitions.
           </p>
           <div className=" flex items-center justify-center m-1 line ">
             <Button

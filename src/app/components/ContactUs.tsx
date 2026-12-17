@@ -14,6 +14,7 @@ interface FormData {
   name: string;
   email: string;
   message: string;
+  website: string;
 }
 
 type FormStatus = "idle" | "loading" | "success" | "error";
@@ -23,6 +24,7 @@ export default function Contact() {
     name: "",
     email: "",
     message: "",
+    website: "",
   });
   const [status, setStatus] = useState<FormStatus>("idle");
 
@@ -42,7 +44,7 @@ export default function Contact() {
       if (!response.ok) throw new Error("Failed to send message");
 
       setStatus("success");
-      setFormData({ name: "", email: "", message: "" });
+      setFormData({ name: "", email: "", message: "", website: "" });
     } catch {
       setStatus("error");
     }
@@ -160,6 +162,16 @@ export default function Contact() {
             initial="initial"
             animate="animate"
           >
+            <input
+              type="text"
+              name="website"
+              value={formData.website}
+              onChange={handleChange}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="hidden"
+            />
             <motion.div variants={fadeInUp}>
               <label htmlFor="name" className="block text-sm font-medium mb-2">
                 Name
@@ -202,6 +214,8 @@ export default function Contact() {
               <textarea
                 id="message"
                 name="message"
+                minLength={10}
+                maxLength={5000}
                 value={formData.message}
                 onChange={handleChange}
                 placeholder="Your Message..."

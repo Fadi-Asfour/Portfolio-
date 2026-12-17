@@ -3,7 +3,7 @@ import { Project } from "@/types";
 
 export const projectsData: Project[] = [
     {
-        title: 'Blind Care Association apps (Admin & User)',
+        title: 'Blind Care Association apps',
         description: ' Two mobile applications for the Blind Care Association one to manage the association, its donations, and beneficiaries, and another for benefactors and beneficiaries. The applications support Talkback accessibility. The apps decreased the number of employees from 10 to 3 on normal days and from 25 to 7 on stress days. ',
         technologies: ['Flutter', 'Dart', 'Flavors',"Accessibility",  'Provider State Management', "Dio API Package"],
         projectLink: '',

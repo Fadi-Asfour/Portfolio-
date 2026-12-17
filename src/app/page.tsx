@@ -1,10 +1,10 @@
 import About from "./about/page";
-import ThreeDCard from "./certificates/Projects";
+import Projects from "./projects/Projects";
 import Contact from "./components/ContactUs";
 import Experience from "./components/Experience";
 import Footer from "./components/Footer";
 import Hero from "./components/Hero";
-import Projects from "./components/Projects";
+import Certificates from "./components/Certificates";
 import SkillsSection from "./components/SkillsSection";
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
@@ -17,13 +17,13 @@ export default function Home() {
     <>
       <Hero />
       <About />
-
       <Projects />
+
       <Experience />
       <SkillsSection />
       {/* Blogs */}
       {/* <Newsletter /> */}
-      <ThreeDCard />
+            <Certificates />
       <Contact />
       <Footer />
     </>

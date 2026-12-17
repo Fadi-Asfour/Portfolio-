@@ -24,6 +24,7 @@ export default function Navbar() {
     { href: "#projects", label: "Projects" },
     { href: "#experience", label: "Experience" },
     { href: "#skills", label: "Skills" },
+    { href: "#certificates", label: "Certificates" },
     // { href: "#blogs", label: "Blogs" },
     { href: "#contact", label: "Contact us" },
   ];

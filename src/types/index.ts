@@ -12,4 +12,9 @@ export interface Blog{
     date: string;
     readTime: string;
     slug: string;
+}export interface Certificate{
+    title: string;
+    // description: string;
+    link: string;
+    image: string;
 }

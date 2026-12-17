@@ -13,7 +13,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import LiquidEther from "./LiquidEther";
 
 const Hero = () => {
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
+  // const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
   return (
     <section id="home" className="relative w-full   h-screen">
@@ -30,7 +30,7 @@ const Hero = () => {
           className="pointer-events" // if you want canvas to receive pointer
         />
       </div> */}
-      <div className=" absolute inset-0 z-1">
+      <div className="absolute inset-0 z-1 pointer-events-none [&>*]:pointer-events-none md:pointer-events-auto md:[&>*]:pointer-events-auto">
         <LiquidEther
           colors={["#6b7280", "#007aff", "#1f2937"]}
           mouseForce={20}
@@ -66,7 +66,7 @@ const Hero = () => {
            <motion.div
               {...scaleIn}
               transition={{ delay: 0.05 }}
-              className="flex flex-col items-center"
+              className="flex flex-col items-center z-2"
             >
               <motion.h1
                 {...fadeInUp}
