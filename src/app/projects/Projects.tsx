@@ -10,76 +10,43 @@ import { CardBody, CardContainer, CardItem } from "../components/ui/3d-card";
 import { ButtonsCard } from "../components/ui/tailwindcss-buttons";
 import { projectsData } from "./data/projectsData";
 
-// const GITHUB_USERNAME = "lassiecoder";
-
 const Projects = () => {
-  const refHeading = useRef(null);
-  const inViewHeading = useInView(refHeading);
+  const refHeading = useRef<HTMLDivElement>(null);
+  const inViewHeading = useInView(refHeading, { once: true, amount: "some" });
   const variants1 = {
-    initial: { opacity: 0, y: 50 },
+    initial: { opacity: 0, y: 24 },
     animate: { opacity: 1, y: 0 },
   };
 
-  // const [repoStats, setRepoStats] = useState<{
-  //   [key: string]: { stars: number; forks: number };
-  // }>({});
-
-  // useEffect(() => {
-  //   const fetchRepoStats = async () => {
-  //     try {
-  //       const repoData = await Promise.all(
-  //         projectsData.map(async (item) => {
-  //           const response = await fetch(
-  //             `https://api.github.com/repos/${GITHUB_USERNAME}/${item.repo}`
-  //           );
-  //           const data = await response.json();
-  //           return {
-  //             repo: item.repo,
-  //             stars: data.stargazers_count,
-  //             forks: data.forks_count,
-  //           };
-  //         })
-  //       );
-
-  //       const stats = repoData.reduce(
-  //         (acc: { [key: string]: { stars: number; forks: number } }, curr) => {
-  //           acc[curr.repo] = { stars: curr.stars, forks: curr.forks };
-  //           return acc;
-  //         },
-  //         {}
-  //       );
-
-  //       setRepoStats(stats);
-  //     } catch (error) {
-  //       console.error("Failed to fetch GitHub data", error);
-  //     }
-  //   };
-
-  //   fetchRepoStats();
-  // }, []);
-
   return (
-    // <div className="max-w-7xl mx-auto px-4 mt-20">
-    <section className="max-w-7xl mx-auto px-4 mt-90 scroll-mt-20" id="projects">
-      <motion.div
-        ref={refHeading}
-        variants={variants1}
-        initial="initial"
-        animate={inViewHeading ? "animate" : "initial"}
-        transition={{ duration: 0.6 }}
-        className="flex items-center gap-4"
-      >
-        <h3 className="text-3xl font-[800] text-textWhite sm:text-5xl">
-          Main Projects
-        </h3>
-        <div className="mt-2 h-[4px] min-w-0 flex-grow bg-textWhite"></div>
-      </motion.div>
-      <div className="mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8 sm:gap-3">
-        {projectsData.map((item, index) => (
+
+    <section
+      className="relative z-10 w-full pt-20 scroll-mt-28"
+      id="projects"
+    >
+      {/* Full-width header matching About Me & Skills */}
+      <div ref={refHeading} className="w-full">
+        <motion.div
+          variants={variants1}
+          initial="initial"
+          animate={inViewHeading ? "animate" : "initial"}
+          transition={{ duration: 0.6 }}
+          className="flex items-center gap-4 px-6"
+        >
+          <h2 className="shrink-0 text-3xl font-[800] text-textWhite sm:text-5xl">
+            Main Projects
+          </h2>
+          <div className="mt-2 h-[4px] min-w-0 flex-grow bg-textWhite" />
+        </motion.div>
+      </div>
+
+      {/* Centered projects grid */}
+      <div className="mx-auto mt-16 max-w-7xl px-4 sm:mt-20 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3 xl:grid-cols-3">
+          {projectsData.map((item, index) => (
           <div key={index}>
             <CardContainer className="inter-var font-medium">
-              <CardBody className="bg-blue relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-blue dark:border-white/[0.3] border-white/[0.2] w-auto ] min-h-[500px] rounded-xl p-6 border flex flex-col justify-between">
-                {/* Title */}
+              <CardBody className="bg-blue relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-blue dark:border-white/[0.3] border-white/[0.2] w-auto min-h-[500px] rounded-xl p-6 border flex flex-col justify-between">     {/* Title */}
                 <CardItem
                   translateZ="50"
                   className="text-xl font-bold text-gray-100 dark:text-white"
@@ -170,6 +137,7 @@ const Projects = () => {
             </CardContainer>
           </div>
         ))}
+      </div>
       </div>
     </section>
   );

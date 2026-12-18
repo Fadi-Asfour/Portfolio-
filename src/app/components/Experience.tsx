@@ -28,7 +28,7 @@ const Experience = (
         className="flex items-center gap-4  "
       >
         <h3 className="text-3xl font-[800] text-textWhite sm:text-5xl">
-          Experience
+         My Experience
         </h3>
         <div className="mt-2 h-[4px] min-w-0 flex-grow bg-textWhite"></div>
       </motion.div>

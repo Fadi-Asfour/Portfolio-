@@ -1,3 +1,4 @@
+// TODO: remove code
 // const Newsletter = () => {
 //   return (
 //     <section className="py-20" id="contact">
