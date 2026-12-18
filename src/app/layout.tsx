@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
-import AmbientBackground from "./components/AmbientBackground";
+import AmbientBackground from "./components/ui/AmbientBackground";
 import { ThemeProvider } from "./context/ThemeContext";
 import "./globals.css";
 

@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import CompaniesBar from "./CompaniesBar";
 import ExperienceDetails from "./ExperienceDetails";
-import { EXPERIENCES } from "./experienceData";
+import { EXPERIENCES } from "./data/experienceData";
 
 const ExperienceWrapper = () => {
   const [selectedId, setSelectedId] = useState<string>(EXPERIENCES[0].id);

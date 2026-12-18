@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
-import { EXPERIENCES } from "./experienceData";
+import { EXPERIENCES } from "./data/experienceData";
 
 interface CompaniesBarProps {
   selectedId: string;

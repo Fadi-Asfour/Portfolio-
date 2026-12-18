@@ -10,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa6";
-import LiquidEther from "./LiquidEther";
+import LiquidEther from "./ui/LiquidEther";
 
 const Hero = () => {
   // const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
@@ -63,7 +63,7 @@ const Hero = () => {
       <div className="relative py-32 container max-w-7xl mx-auto pt-82 px-4 z-0">
         <div className="relative !z-10 max-w-3xl mx-auto text-center">
           <div className="max-w-3xl mx-auto text-center">
-           <motion.div
+            <motion.div
               {...scaleIn}
               transition={{ delay: 0.05 }}
               className="flex flex-col items-center z-2"
@@ -79,7 +79,7 @@ const Hero = () => {
                 <span className="block mt-2">& Teaching Assistant</span>
               </motion.h1>
             </motion.div>
-     <motion.p
+            <motion.p
               {...fadeInDown}
               transition={{ delay: 0.5 }}
               className="text-xl md:text-2xl text-slate-200 mb-8"

@@ -1,5 +1,5 @@
 "use client";
-import { certificates } from "@/contents/certificates";
+import { certificates } from "@/app/components/certificates/data/certificatesData";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";

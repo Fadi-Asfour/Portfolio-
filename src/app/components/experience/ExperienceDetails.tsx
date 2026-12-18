@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { BiSolidZap } from "react-icons/bi";
-import type { ExperienceItem } from "./experienceData";
+import type { ExperienceItem } from "./data/experienceData";
 
 interface ExperienceDetailsProps {
   experience: ExperienceItem;

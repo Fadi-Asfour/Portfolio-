@@ -1,17 +1,11 @@
 export interface Project {
-  readonly id: number | string;
   readonly title: string;
-  readonly category: string;
   readonly description: string;
-  readonly details: string;
+  readonly technologies: readonly string[];
+  readonly projectLink: string;
+  readonly demoLink: string;
   readonly image: string;
-  readonly github?: string;
-  readonly live?: string;
-  readonly gallery: readonly string[];
-  tech: readonly {
-    name: string;
-    icon: string;
-  }[];
+  readonly category?: string;
 }
 
 export interface ProjectsTabsProps {
