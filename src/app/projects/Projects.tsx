@@ -1,7 +1,9 @@
 "use client";
 
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { useRef } from "react";
 import { FaFileVideo } from "react-icons/fa6";
 import { MdFileCopy } from "react-icons/md";
 import { CardBody, CardContainer, CardItem } from "../components/ui/3d-card";
@@ -11,6 +13,13 @@ import { projectsData } from "./data/projectsData";
 // const GITHUB_USERNAME = "lassiecoder";
 
 const Projects = () => {
+  const refHeading = useRef(null);
+  const inViewHeading = useInView(refHeading);
+  const variants1 = {
+    initial: { opacity: 0, y: 50 },
+    animate: { opacity: 1, y: 0 },
+  };
+
   // const [repoStats, setRepoStats] = useState<{
   //   [key: string]: { stars: number; forks: number };
   // }>({});
@@ -51,13 +60,21 @@ const Projects = () => {
 
   return (
     // <div className="max-w-7xl mx-auto px-4 mt-20">
-          <section className="  max-w-7xl mx-auto px-4 mt-20" id="certificates">
-      <div className="px-4">
-        <h2 className="md:text-4xl text-2xl lg:text-4xl font-bold text-left pb-12 text-white">
+    <section className="max-w-7xl mx-auto px-4 mt-90 scroll-mt-20" id="projects">
+      <motion.div
+        ref={refHeading}
+        variants={variants1}
+        initial="initial"
+        animate={inViewHeading ? "animate" : "initial"}
+        transition={{ duration: 0.6 }}
+        className="flex items-center gap-4"
+      >
+        <h3 className="text-3xl font-[800] text-textWhite sm:text-5xl">
           Main Projects
-        </h2>
-      </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8 sm:gap-3">
+        </h3>
+        <div className="mt-2 h-[4px] min-w-0 flex-grow bg-textWhite"></div>
+      </motion.div>
+      <div className="mt-16 sm:mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 gap-8 sm:gap-3">
         {projectsData.map((item, index) => (
           <div key={index}>
             <CardContainer className="inter-var font-medium">
@@ -154,7 +171,7 @@ const Projects = () => {
           </div>
         ))}
       </div>
-      </section>
+    </section>
   );
 };
 
