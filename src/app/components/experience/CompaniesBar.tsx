@@ -1,171 +1,84 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-import { motion } from "framer-motion";
-import React from "react";
+"use client";
 
-interface CompanyButtonProps {
-  ButtonOrderOfcompanyNameBackgroundColorGreen: number;
-  CompanyName: string;
-  BarPosition: number;
-  BarAbovePosition?: number;
-  DescriptionJob: string;
-  CompanyNameBackgroundColorGreen: boolean[];
-  setDescriptionJob: (description: string) => void;
-  setBarPosition: React.Dispatch<React.SetStateAction<number>>;
-  setBarAbovePosition: React.Dispatch<React.SetStateAction<number>>;
-  companyNameBackgroundColorGreen: boolean[];
-  setCompanyNameBackgroundColorGreen: React.Dispatch<
-    React.SetStateAction<boolean[]>
-  >;
+import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { EXPERIENCES } from "./experienceData";
+
+interface CompaniesBarProps {
+  selectedId: string;
+  onSelect: (id: string) => void;
 }
 
-const CompanyButton = (props: CompanyButtonProps) => {
-  return (
-    <button
-      onClick={() => {
-        props.setBarPosition(props.BarPosition);
-        props.setBarAbovePosition(props.BarAbovePosition ?? 0);
-        props.setDescriptionJob(props.DescriptionJob);
-        props.setCompanyNameBackgroundColorGreen(
-          props.CompanyNameBackgroundColorGreen,
-        );
-      }}
-      className={` w-32 flex-none rounded py-3
-             text-center font-mono text-sm duration-500 hover:text-gray-500 lg:w-44 lg:px-4 lg:pl-6 lg:text-left
-             lg:text-base
-             ${
-               props.companyNameBackgroundColorGreen[
-                 props.ButtonOrderOfcompanyNameBackgroundColorGreen
-               ]
-                 ? "scale-[1.03] text-heading"
-                 : "text-textWhite"
-             }`}
-    >
-      {props.CompanyName}
-    </button>
+const CompaniesBar = ({ selectedId, onSelect }: CompaniesBarProps) => {
+  const [verticalBar, setVerticalBar] = useState({ y: 0, height: 40 });
+  const [horizontalBar, setHorizontalBar] = useState({ x: 0, width: 144 });
+  const buttonRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  const activeIndex = Math.max(
+    0,
+    EXPERIENCES.findIndex((exp) => exp.id === selectedId),
   );
-};
 
-const CompaniesBar = (props: any) => {
-  const [barPosition, setBarPosition] = React.useState<number>(0);
-  const [barAbovePosition, setBarAbovePosition] = React.useState<number>(0);
-  const [companyNameBackgroundColorGreen, setCompanyNameBackgroundColorGreen] =
-    React.useState<boolean[]>([true, false, false, false, false, false, false]);
+  useEffect(() => {
+    const updateBarPosition = () => {
+      const activeBtn = buttonRefs.current[activeIndex];
+      if (!activeBtn) return;
+
+      setVerticalBar({
+        y: activeBtn.offsetTop,
+        height: activeBtn.offsetHeight,
+      });
+      setHorizontalBar({
+        x: activeBtn.offsetLeft,
+        width: activeBtn.offsetWidth,
+      });
+    };
+
+    updateBarPosition();
+    window.addEventListener("resize", updateBarPosition);
+    return () => window.removeEventListener("resize", updateBarPosition);
+  }, [activeIndex]);
 
   return (
-    <div className="scrollbar-hide flex w-screen flex-col items-start justify-start overflow-scroll pb-4 md:items-center md:justify-center lg:w-[220px] lg:flex-row lg:overflow-hidden lg:pb-0 ">
-      {/* Left bar holder */}
-      <div className="relative order-1 hidden translate-y-1 rounded bg-gray-500 lg:block lg:h-[240px] lg:w-0.5">
-        {/* Animated left bar */}
+    <div className="scrollbar-hide flex w-screen flex-col items-start justify-start overflow-x-auto pb-4 lg:w-[240px] lg:flex-row lg:items-stretch lg:overflow-hidden lg:pb-0">
+      {/* Desktop vertical track */}
+      <div className="relative order-1 hidden rounded bg-gray-500 lg:block lg:w-0.5 lg:self-stretch">
         <motion.div
-          animate={{ y: barPosition as number }}
-          className="absolute h-0.5 w-10 rounded bg-heading lg:h-10 lg:w-0.5"
+          animate={{ y: verticalBar.y, height: verticalBar.height }}
+          transition={{ duration: 0.25 }}
+          className="absolute w-0.5 rounded bg-heading"
         />
       </div>
-      {/* // ? Companies name as buttons */}
-      <div className="order-1 flex flex-col space-y-1 px-4 md:px-8 lg:order-2 lg:px-0">
-        <div className="flex flex-row lg:flex-col">
-          {/* <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={0}
-            CompanyName="Blitz"
-            BarPosition={0}
-            BarAbovePosition={0}
-            DescriptionJob="Blitz"
-            CompanyNameBackgroundColorGreen={[
-              true,
-              false,
-              false,
-              false,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          /> */}
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={1}
-            CompanyName="Peak Link"
-            BarPosition={48}
-            DescriptionJob="PeakLink"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              true,
-              false,
-              false,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-            setBarPosition={setBarPosition}
-            setBarAbovePosition={setBarAbovePosition}
-            companyNameBackgroundColorGreen={companyNameBackgroundColorGreen}
-            setCompanyNameBackgroundColorGreen={setCompanyNameBackgroundColorGreen}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={2}
-            CompanyName="Blind Care Association"
-            BarPosition={90}
-            DescriptionJob="BlindCareAssociation"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              true,
-              false,
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-            setBarPosition={setBarPosition}
-            setBarAbovePosition={setBarAbovePosition}
-            companyNameBackgroundColorGreen={companyNameBackgroundColorGreen}
-            setCompanyNameBackgroundColorGreen={setCompanyNameBackgroundColorGreen}
-          />
-          {/* <CompanyButton
-            BarAbovePosition={0}
-            ButtonOrderOfcompanyNameBackgroundColorGreen={3}
-            CompanyName="Epoch"
-            BarPosition={143}
-            // BarAbovePosition={129}
-            DescriptionJob="Epoch"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              false,
-            setBarPosition={setBarPosition}
-            setBarAbovePosition={setBarAbovePosition}
-            companyNameBackgroundColorGreen={companyNameBackgroundColorGreen}
-            setCompanyNameBackgroundColorGreen={setCompanyNameBackgroundColorGreen}
-              true,
-            BarAbovePosition={128}
-              false,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          />
-          <CompanyButton
-            ButtonOrderOfcompanyNameBackgroundColorGreen={4}
-            CompanyName="Physics Wallah"
-            BarPosition={195}
-            setBarPosition={setBarPosition}
-            setBarAbovePosition={setBarAbovePosition}
-            companyNameBackgroundColorGreen={companyNameBackgroundColorGreen}
-            setCompanyNameBackgroundColorGreen={setCompanyNameBackgroundColorGreen}
-            BarAbovePosition={257}
-            DescriptionJob="PhysicsWallah"
-            CompanyNameBackgroundColorGreen={[
-              false,
-              false,
-              false,
-              false,
-              true,
-              false,
-            ]}
-            setDescriptionJob={props.setDescriptionJob}
-          /> */}
+
+      {/* Company tabs */}
+      <div className="order-1 flex w-max flex-col px-4 md:px-8 lg:order-2 lg:w-full lg:px-0">
+        <div className="relative flex flex-row lg:flex-col">
+          {EXPERIENCES.map((company, index) => {
+            const isActive = company.id === selectedId;
+            return (
+              <button
+                key={company.id}
+                ref={(el) => {
+                  buttonRefs.current[index] = el;
+                }}
+                onClick={() => onSelect(company.id)}
+                className={`w-40 flex-none rounded px-2 py-3 text-center font-mono text-sm duration-500 hover:text-gray-500 lg:w-52 lg:px-4 lg:pl-6 lg:text-left lg:text-base ${
+                  isActive ? "scale-[1.03] text-heading" : "text-textWhite"
+                }`}
+              >
+                {company.shortName}
+              </button>
+            );
+          })}
         </div>
-        <div className="block h-0.5 rounded bg-gray-500 lg:hidden">
+
+        {/* Mobile horizontal track */}
+        <div className="relative mt-1 block h-0.5 w-full rounded bg-gray-500 lg:hidden">
           <motion.div
-            animate={{ x: barAbovePosition as number }}
-            className="h-0.5 w-[128px] rounded"
-          ></motion.div>
+            animate={{ x: horizontalBar.x, width: horizontalBar.width }}
+            transition={{ duration: 0.25 }}
+            className="absolute h-0.5 rounded bg-heading"
+          />
         </div>
       </div>
     </div>

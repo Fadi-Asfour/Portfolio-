@@ -47,7 +47,7 @@ export default function Navbar() {
                 {item.label}
               </Link>
             ))}
-            <motion.button
+            {/* <motion.button
               onClick={toggleTheme}
               className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
               whileHover={{ scale: 1.1 }}
@@ -58,7 +58,7 @@ export default function Navbar() {
               ) : (
                 <MoonIcon className="h-5 w-5" />
               )}
-            </motion.button>
+            </motion.button> */}
           </div>
 
           {/* Mobile Menu Button */}
@@ -103,7 +103,7 @@ export default function Navbar() {
                     </Link>
                   </motion.div>
                 ))}
-                <motion.div
+                {/* <motion.div
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: menuItems.length * 0.1 }}
@@ -113,7 +113,7 @@ export default function Navbar() {
                       toggleTheme();
                       setIsMobileMenuOpen(false);
                     }}
-                    className="flex items-center py-2 hover:text-primary transition-colors"
+                    className=" flex items-center py-2 hover:text-primary transition-colors"
                   >
                     {theme === "dark" ? (
                       <>
@@ -127,7 +127,7 @@ export default function Navbar() {
                       </>
                     )}
                   </button>
-                </motion.div>
+                </motion.div> */}
               </div>
             </motion.div>
           )}

@@ -1,43 +1,24 @@
-import React from "react";
-import BlindCareAssociation from "./BlindCareAssociation";
+"use client";
+
+import React, { useState } from "react";
 import CompaniesBar from "./CompaniesBar";
-import Epoch from "./Epoch";
-import PeakLink from "./PeakLink";
-import PW from "./PW";
+import ExperienceDetails from "./ExperienceDetails";
+import { EXPERIENCES } from "./experienceData";
 
-// interface Props {}
+const ExperienceWrapper = () => {
+  const [selectedId, setSelectedId] = useState<string>(EXPERIENCES[0].id);
 
-const ExperienceWrapper = () =>
-  // props: Props
-  {
-    // const barRef = React.useRef<HTMLDivElement>(null);
+  const selectedExperience =
+    EXPERIENCES.find((exp) => exp.id === selectedId) ?? EXPERIENCES[0];
 
-    const GetDescription = () => {
-      switch (DescriptionJob) {
-        // case "Blitz":
-        //   return <Blitz />;
-        case "PeakLink":
-          return <PeakLink />;
-        case "BlindCareAssociation":
-          return <BlindCareAssociation />;
-        case "Epoch":
-          return <Epoch />;
-        case "PhysicsWallah":
-          return <PW />;
-      }
-    };
-    const [DescriptionJob, setDescriptionJob] = React.useState("PeakLink");
-    return (
-      <section
-        className="flex w-full flex-col items-center justify-center space-y-4
-      overflow-hidden lg:flex-row lg:items-start lg:justify-between lg:space-y-0 lg:px-20 xl:space-x-6"
-      >
-        {/* Left side of Where I've Worked, contains the bar and name of companies */}
-        <CompaniesBar setDescriptionJob={setDescriptionJob} />
-        {/* Description for The job */}
-        <div className="w-full flex-1 px-2">{GetDescription()}</div>
-      </section>
-    );
-  };
+  return (
+    <section className="flex w-full flex-col items-center justify-center space-y-4 overflow-hidden lg:flex-row lg:items-start lg:justify-between lg:space-y-0 lg:px-20 xl:space-x-6">
+      <CompaniesBar selectedId={selectedId} onSelect={setSelectedId} />
+      <div className="w-full flex-1 px-2">
+        <ExperienceDetails experience={selectedExperience} />
+      </div>
+    </section>
+  );
+};
 
 export default ExperienceWrapper;
