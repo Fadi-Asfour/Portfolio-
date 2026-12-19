@@ -191,29 +191,31 @@ export default function LiquidEther({
       private _onMouseEnter = this.onMouseEnter.bind(this);
       private _onMouseLeave = this.onMouseLeave.bind(this);
       private _onTouchEnd = this.onTouchEnd.bind(this);
+      // init(container: HTMLElement) {
+      //   this.container = container;
+      //   container.addEventListener("mousemove", this._onMouseMove);
+      //   container.addEventListener("touchstart", this._onTouchStart, {
+      //     passive: true,
+      //   });
+      //   container.addEventListener("touchmove", this._onTouchMove, {
+      //     passive: true,
+      //   });
+      //   container.addEventListener("mouseenter", this._onMouseEnter);
+      //   container.addEventListener("mouseleave", this._onMouseLeave);
+      //   container.addEventListener("touchend", this._onTouchEnd);
+      // }
       init(container: HTMLElement) {
         this.container = container;
-        container.addEventListener("mousemove", this._onMouseMove);
-        container.addEventListener("touchstart", this._onTouchStart, {
+        window.addEventListener("mousemove", this._onMouseMove, {
           passive: true,
         });
-        container.addEventListener("touchmove", this._onTouchMove, {
-          passive: true,
-        });
-        container.addEventListener("mouseenter", this._onMouseEnter);
-        container.addEventListener("mouseleave", this._onMouseLeave);
-        container.addEventListener("touchend", this._onTouchEnd);
+        document.addEventListener("mouseleave", this._onMouseLeave);
       }
       dispose() {
-        const c = this.container;
-        if (!c) return;
-        c.removeEventListener("mousemove", this._onMouseMove);
-        c.removeEventListener("touchstart", this._onTouchStart);
-        c.removeEventListener("touchmove", this._onTouchMove);
-        c.removeEventListener("mouseenter", this._onMouseEnter);
-        c.removeEventListener("mouseleave", this._onMouseLeave);
-        c.removeEventListener("touchend", this._onTouchEnd);
+        window.removeEventListener("mousemove", this._onMouseMove);
+        document.removeEventListener("mouseleave", this._onMouseLeave);
       }
+  
       setCoords(x: number, y: number) {
         if (!this.container) return;
         if (this.timer) window.clearTimeout(this.timer);
@@ -1286,10 +1288,19 @@ export default function LiquidEther({
     autoRampDuration,
   ]);
 
+  // return (
+  //   <div
+  //     ref={mountRef}
+  //     className={`w-full h-full relative overflow-hidden pointer-events-auto touch-none ${
+  //       className || ""
+  //     }`}
+  //     style={style}
+  //   />
+  // );
   return (
     <div
       ref={mountRef}
-      className={`w-full h-full relative overflow-hidden pointer-events-auto touch-none ${
+      className={`pointer-events-none relative h-full w-full overflow-hidden ${
         className || ""
       }`}
       style={style}
