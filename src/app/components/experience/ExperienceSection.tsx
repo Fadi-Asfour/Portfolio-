@@ -1,43 +1,40 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+
+import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
 import ExperienceWrapper from "./ExperienceWrapper";
 
-// interface Props {}
+const Experience = () => {
+  const refHeading = useRef<HTMLDivElement>(null);
+  const inViewHeading = useInView(refHeading, { once: true, amount: "some" });
+  const prefersReducedMotion = useReducedMotion();
 
-const Experience = () =>
-  // props: Props
-  {
-    const refHeading = useRef(null);
-    // const refContent = useRef(null);
-    const inViewHeading = useInView(refHeading);
-    // const inViewContent = useInView(refContent, { once: true });
-    const variants1 = {
-      initial: { opacity: 0, y: 50 },
-      animate: { opacity: 1, y: 0 },
-    };
-
-    return (
-      <section className="py-[80px] sm:px-6 h-screen" id="experience">
+  return (
+    <section
+      id="experience"
+      className="relative z-10 w-full scroll-mt-28 py-20"
+    >
+      {/* Full-width header matching About & Projects */}
+      <div ref={refHeading} className="w-full">
         <motion.div
-          ref={refHeading}
-          variants={variants1}
-          initial="initial"
-          animate={inViewHeading ? "animate" : "initial"}
-          transition={{ duration: 0.6 }}
-          className="flex items-center gap-4  "
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 24 }}
+          animate={inViewHeading ? { opacity: 1, y: 0 } : undefined}
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="flex items-center gap-4 px-6"
         >
-          <h3 className="text-3xl font-[800] text-textWhite sm:text-5xl">
+          <h2 className="shrink-0 text-3xl font-[800] text-textWhite sm:text-5xl">
             My Experience
-          </h3>
-          <div className="mt-2 h-[4px] min-w-0 flex-grow bg-textWhite"></div>
+          </h2>
+          <div className="mt-2 h-[4px] min-w-0 flex-grow bg-textWhite" />
         </motion.div>
-        <div className="mt-16 sm:mt-20 flex flex-col items-center justify-between py-6">
-          {/* Experience */}
-          <ExperienceWrapper />
-        </div>
-      </section>
-    );
-  };
+      </div>
+
+      {/* Centered experience layout */}
+      <div className="mx-auto mt-14 max-w-6xl px-4 sm:mt-16 sm:px-6 lg:px-8">
+        <ExperienceWrapper />
+      </div>
+    </section>
+  );
+};
 
 export default Experience;

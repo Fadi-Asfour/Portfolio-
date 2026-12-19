@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence } from "framer-motion";
 import React, { useState } from "react";
 import CompaniesBar from "./CompaniesBar";
 import ExperienceDetails from "./ExperienceDetails";
@@ -12,12 +13,17 @@ const ExperienceWrapper = () => {
     EXPERIENCES.find((exp) => exp.id === selectedId) ?? EXPERIENCES[0];
 
   return (
-    <section className="flex w-full flex-col items-center justify-center space-y-4 overflow-hidden lg:flex-row lg:items-start lg:justify-between lg:space-y-0 lg:px-20 xl:space-x-6">
+    <div className="flex w-full flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
       <CompaniesBar selectedId={selectedId} onSelect={setSelectedId} />
-      <div className="w-full flex-1 px-2">
-        <ExperienceDetails experience={selectedExperience} />
+      <div className="min-w-0 flex-1">
+        <AnimatePresence mode="wait">
+          <ExperienceDetails
+            key={selectedExperience.id}
+            experience={selectedExperience}
+          />
+        </AnimatePresence>
       </div>
-    </section>
+    </div>
   );
 };
 
