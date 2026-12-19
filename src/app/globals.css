@@ -43,7 +43,7 @@ a {
 }
 @layer base {
   body {
-    @apply select-none;
+    @apply select-text;
   }
 }
 
@@ -76,7 +76,11 @@ html {
   z-index: 0;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 110%, rgba(0, 122, 255, 0.18), transparent 42%),
+    radial-gradient(
+      circle at 50% 110%,
+      rgba(0, 122, 255, 0.18),
+      transparent 42%
+    ),
     linear-gradient(145deg, #070c18 0%, #0b1324 52%, #080d1a 100%);
 }
 
@@ -88,7 +92,13 @@ html {
     linear-gradient(rgba(125, 211, 252, 0.18) 1px, transparent 1px),
     linear-gradient(90deg, rgba(125, 211, 252, 0.18) 1px, transparent 1px);
   background-size: 54px 54px;
-  mask-image: linear-gradient(to bottom, transparent 5%, black 38%, black 78%, transparent 100%);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 5%,
+    black 38%,
+    black 78%,
+    transparent 100%
+  );
   transform: perspective(500px) rotateX(58deg) scale(1.2);
   transform-origin: center 75%;
   animation: grid-drift 15s linear infinite;
@@ -148,31 +158,55 @@ html {
   background: #a5f3fc;
   box-shadow: 0 0 14px rgba(165, 243, 252, 0.9);
   opacity: 0.45;
-  animation: particle-float var(--particle-duration) ease-in-out var(--particle-delay) infinite alternate;
+  animation: particle-float var(--particle-duration) ease-in-out
+    var(--particle-delay) infinite alternate;
 }
 
 .hero-overlay {
-  background: linear-gradient(to bottom, rgba(7, 12, 24, 0.18), rgba(7, 12, 24, 0.48));
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 12, 24, 0.18),
+    rgba(7, 12, 24, 0.48)
+  );
 }
 
 @keyframes grid-drift {
-  from { transform: perspective(500px) rotateX(58deg) scale(1.2) translateY(0); }
-  to { transform: perspective(500px) rotateX(58deg) scale(1.2) translateY(54px); }
+  from {
+    transform: perspective(500px) rotateX(58deg) scale(1.2) translateY(0);
+  }
+  to {
+    transform: perspective(500px) rotateX(58deg) scale(1.2) translateY(54px);
+  }
 }
 
 @keyframes glow-breathe {
-  from { transform: translate3d(-2%, -2%, 0) scale(0.92); }
-  to { transform: translate3d(4%, 3%, 0) scale(1.12); }
+  from {
+    transform: translate3d(-2%, -2%, 0) scale(0.92);
+  }
+  to {
+    transform: translate3d(4%, 3%, 0) scale(1.12);
+  }
 }
 
 @keyframes orb-float {
-  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-  50% { transform: translate3d(18px, -24px, 0) scale(1.04); }
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -24px, 0) scale(1.04);
+  }
 }
 
 @keyframes particle-float {
-  from { transform: translate3d(0, 8px, 0); opacity: 0.15; }
-  to { transform: translate3d(10px, -18px, 0); opacity: 0.72; }
+  from {
+    transform: translate3d(0, 8px, 0);
+    opacity: 0.15;
+  }
+  to {
+    transform: translate3d(10px, -18px, 0);
+    opacity: 0.72;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -230,9 +264,9 @@ html {
 }
 
 .animate-slide {
-  display: inline-flex;          /* keep children in one horizontal row */
-  gap: 1.5rem;                   /* space between items */
-  padding: 0;                    /* no extra padding on the animated element */
+  display: inline-flex; /* keep children in one horizontal row */
+  gap: 1.5rem; /* space between items */
+  padding: 0; /* no extra padding on the animated element */
   will-change: transform;
   animation: slide 20s linear infinite;
 }
@@ -244,13 +278,19 @@ html {
 
 /* Move the strip left by half (we duplicate content in JSX) */
 @keyframes slide {
-  0%   { transform: translateX(0); }
-  100% { transform: translateX(-50%); } /* -50% slides exactly one copy length away */
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  } /* -50% slides exactly one copy length away */
 }
 
 /* optional: gracefully respect reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  .animate-slide { animation: none; }
+  .animate-slide {
+    animation: none;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
