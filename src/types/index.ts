@@ -6,15 +6,21 @@ export interface Project{
     demoLink: string;
     image: string;
 }
-export interface Blog{
-    title: string;
-    excerpt: string;
-    date: string;
-    readTime: string;
-    slug: string;
-}export interface Certificate{
-    title: string;
-    // description: string;
-    link: string;
-    image: string;
+export type CertificateIssuerKey =
+  | "idp"
+  | "coursera"
+  | "daad"
+  | "udemy"
+  | "new-horizons"
+  | "linkedin"
+  | "github"
+  | "atlassian"
+  | "servicenow";
+
+export interface Certificate {
+  title: string;
+  issuer: string;
+  issuerKey: CertificateIssuerKey;
+  description: string;
+  link: string;
 }

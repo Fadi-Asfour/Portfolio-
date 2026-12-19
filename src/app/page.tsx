@@ -21,8 +21,6 @@ export default function Home() {
 
       <Experience />
       <SkillsSection />
-      {/* Blogs */}
-      {/* <Newsletter /> */}
       <Certificates />
       <Contact />
       <Footer />

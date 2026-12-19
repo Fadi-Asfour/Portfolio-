@@ -299,3 +299,12 @@ html {
 *::-webkit-scrollbar-thumb:hover {
   background-color: darkred;
 }
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

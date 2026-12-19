@@ -16,7 +16,7 @@ const Hero = () => {
   // const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
   return (
-    <section id="home" className="relative w-full   h-screen">
+    <section id="home" className="relative w-full overflow-x-clip h-screen">
       {/* Background */}
       {/* <div className="absolute inset-0 z-0">
         <Ballpit
