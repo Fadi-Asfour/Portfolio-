@@ -2,17 +2,13 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import {
-  FaCheckCircle,
-  FaExclamationCircle,
-  FaTimes,
-} from "react-icons/fa";
+import { FaCheckCircle, FaExclamationCircle, FaTimes } from "react-icons/fa";
 
 interface ContactFormData {
   name: string;
   email: string;
   message: string;
-  website: string;
+  botcheck: boolean;
 }
 
 interface AlertState {
@@ -27,7 +23,7 @@ const initialFormData: ContactFormData = {
   name: "",
   email: "",
   message: "",
-  website: "",
+  botcheck: false,
 };
 
 const inputClass =
@@ -56,8 +52,9 @@ export default function ContactForm() {
     e.preventDefault();
     if (isSubmitting) return;
 
-    // Silently reject honeypot fills
-    if (formData.website.trim()) {
+    // Silently reject honeypot checkbox ticks
+    if (formData.botcheck) {
+      setFormData(initialFormData);
       showAlert("success", "Message sent successfully!");
       return;
     }
@@ -69,7 +66,7 @@ export default function ContactForm() {
     if (name.length < 2 || !email || message.length < 10) {
       showAlert(
         "error",
-        "Please enter your name, a valid email, and a message of at least 10 characters."
+        "Please enter your name, a valid email, and a message of at least 10 characters.",
       );
       return;
     }
@@ -94,10 +91,11 @@ export default function ContactForm() {
           access_key: accessKey,
           subject: `Portfolio contact from ${name}`,
           from_name: name,
+          name,
           email,
           replyto: email,
           message,
-          botcheck: "",
+          botcheck: formData.botcheck,
         }),
       });
 
@@ -108,7 +106,7 @@ export default function ContactForm() {
 
       if (!response.ok || !result.success) {
         throw new Error(
-          result.message || "Failed to send message. Please try again."
+          result.message || "Failed to send message. Please try again.",
         );
       }
 
@@ -117,9 +115,10 @@ export default function ContactForm() {
     } catch (err) {
       showAlert(
         "error",
-        err instanceof Error
-          ? err.message
-          : "Failed to send message. Please try again."
+        // err instanceof Error
+        //   ? err.message
+        //   :
+        "Failed to send message. Please try again.",
       );
     } finally {
       setIsSubmitting(false);
@@ -127,11 +126,15 @@ export default function ContactForm() {
   };
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
+    const { name, value } = e.target;
+    const isCheckbox =
+      e.target instanceof HTMLInputElement && e.target.type === "checkbox";
+
     setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value,
+      [name]: isCheckbox ? (e.target as HTMLInputElement).checked : value,
     }));
   };
 
@@ -145,16 +148,15 @@ export default function ContactForm() {
         transition={{ duration: 0.5 }}
       >
         <form onSubmit={handleSubmit} className="relative space-y-6">
-          {/* Honeypot field */}
+          {/* Honeypot checkbox (immune to browser URL autofill) */}
           <input
-            type="text"
-            name="website"
-            value={formData.website}
+            type="checkbox"
+            name="botcheck"
+            checked={formData.botcheck}
             onChange={handleChange}
             tabIndex={-1}
-            autoComplete="off"
             aria-hidden="true"
-            className="pointer-events-none absolute -left-[9999px] h-0 w-0 opacity-0"
+            className="hidden"
           />
 
           <div>
@@ -192,10 +194,7 @@ export default function ContactForm() {
           </div>
 
           <div>
-            <label
-              htmlFor="message"
-              className="mb-2 block text-sm font-medium"
-            >
+            <label htmlFor="message" className="mb-2 block text-sm font-medium">
               Message
             </label>
             <textarea

@@ -13,7 +13,7 @@ import {
   educationList,
   extraInfo,
   languagesList,
-} from "./data/about";
+} from "./data/aboutData";
 
 const cardVariants = {
   initial: { opacity: 0, y: 24 },

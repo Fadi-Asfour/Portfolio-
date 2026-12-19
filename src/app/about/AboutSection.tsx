@@ -4,7 +4,7 @@ import { motion, useInView } from "framer-motion";
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 import Button from "@/general_components/Button";
 import AboutDetailsGrid from "./AboutDetailsGrid";
-import { aboutBio, aboutHighlights } from "./data/about";
+import { aboutBio, aboutHighlights } from "./data/aboutData";
 
 const headingVariants = {
   initial: { opacity: 0, y: 40 },
@@ -32,19 +32,19 @@ const About = () => {
       </motion.div>
 
       <div className="container mx-auto max-w-7xl px-4 pt-12 pb-0 sm:px-6 lg:px-8">
-<div className="mt-8 flex items-center justify-center">
-  <Button
-    classes="border-blue-500 bg-transparent stroke-blue-500 hover:text-white hover:shadow-[0_0_24px_rgba(59,130,246,0.45)] [&>span.hover-btn]:hidden before:content-[''] before:absolute before:-inset-[1px] before:-z-10 before:bg-blue-500 before:translate-y-full hover:before:translate-y-0 before:transition-transform before:duration-300 before:ease-out"
-    title={aboutBio.resume.title}
-    icon={
-      <FaArrowUpRightFromSquare
-        aria-hidden="true"
-        className="ml-2 inline-block h-3.5 w-3.5"
-      />
-    }
-    link={aboutBio.resume.link}
-  />
-</div>
+        <div className="mt-8 flex items-center justify-center">
+          <Button
+            classes="border-blue-500 bg-transparent stroke-blue-500 hover:text-white hover:shadow-[0_0_24px_rgba(59,130,246,0.45)] [&>span.hover-btn]:hidden before:content-[''] before:absolute before:-inset-[1px] before:-z-10 before:bg-blue-500 before:translate-y-full hover:before:translate-y-0 before:transition-transform before:duration-300 before:ease-out"
+            title={aboutBio.resume.title}
+            icon={
+              <FaArrowUpRightFromSquare
+                aria-hidden="true"
+                className="ml-2 inline-block h-3.5 w-3.5"
+              />
+            }
+            link={aboutBio.resume.link}
+          />
+        </div>
 
         {/* Quick Highlights Strip */}
         <div className="mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4">

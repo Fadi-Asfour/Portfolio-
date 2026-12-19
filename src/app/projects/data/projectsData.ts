@@ -135,7 +135,7 @@ export const projectsData: Project[] = [
     projectLink:
       "https://docs.google.com/document/d/1G5nmCDXLc9_G2dXEHRxfQn-KzPMiJEywNIrniLMxfCI/edit?usp=sharing",
     demoLink: "",
-    image: "/projects/weather-app.png",
+    image: "/projects/odoo.svg",
     category: "ERP",
   },
   {
@@ -165,7 +165,7 @@ export const projectsData: Project[] = [
     projectLink: "",
     demoLink:
       "https://drive.google.com/drive/folders/1UW6gJCSES7RSjaUWFrO3rsipPMRDpRpg?usp=sharing",
-    image: "/projects/blog-website.jpeg",
+    image: "/projects/red_swap_blue.jpg",
     category: "Mobile & AI",
   },
   {
