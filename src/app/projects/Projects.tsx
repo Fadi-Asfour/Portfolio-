@@ -1,12 +1,12 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { FaFileVideo } from "react-icons/fa6";
 import { MdFileCopy } from "react-icons/md";
 import { CardBody, CardContainer, CardItem } from "../components/ui/3d-card";
+import ZoomImageLink from "../components/ui/ZoomImageLink";
 import { projectsData } from "./data/projectsData";
 
 const Projects = () => {
@@ -42,7 +42,6 @@ const Projects = () => {
             <div key={index}>
               <CardContainer className="inter-var font-medium">
                 <CardBody className="bg-blue relative group/card dark:hover:shadow-2xl dark:hover:shadow-emerald-500/[0.1] dark:bg-blue dark:border-white/[0.3] border-white/[0.2] w-auto min-h-[500px] rounded-xl p-6 border flex flex-col justify-between">
-                  {" "}
                   {/* Title */}
                   <CardItem
                     translateZ="50"
@@ -50,6 +49,7 @@ const Projects = () => {
                   >
                     {item.title}
                   </CardItem>
+
                   {/* Description with Clamp */}
                   <CardItem
                     as="p"
@@ -58,18 +58,20 @@ const Projects = () => {
                   >
                     {item.description}
                   </CardItem>
-                  {/* Image with Fixed Height */}
+
+                  {/* Clickable Image -> Opens /image-viewer */}
                   <CardItem translateZ="100" className="mt-4 w-full">
                     <div className="flex h-44 sm:h-48 md:h-52 w-full items-center justify-center rounded-xl bg-slate-950/60 p-2 group-hover/card:shadow-xl">
-                      <Image
+                      <ZoomImageLink
                         src={item.image}
-                        height={1000}
-                        width={1000}
-                        className="h-full w-full object-contain"
                         alt={item.title}
+                        title={item.title}
+                        backHref="/#projects"
+                        className="h-full w-full object-contain"
                       />
                     </div>
                   </CardItem>
+
                   <div className="flex flex-wrap gap-2 mt-4 mb-4">
                     {item.technologies.map((tech) => (
                       <span
@@ -80,6 +82,7 @@ const Projects = () => {
                       </span>
                     ))}
                   </div>
+
                   {/* Stats and Button */}
                   <div className="mt-4 flex items-center justify-between gap-2 text-sm text-gray-400">
                     {item.projectLink !== "" && (

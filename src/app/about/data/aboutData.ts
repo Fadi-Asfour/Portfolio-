@@ -46,8 +46,8 @@ export const educationList: EducationItem[] = [
     degree: "B.Sc. in Information Technology Engineering",
     specialization: "Software Engineering & Information Systems",
     institution: "Damascus University, Syria",
-    period: "Sep 2019 – Sep 2024",
-    details: "Final Grade: 78% · Degree Certificate Awarded Feb 4, 2025",
+    period: "Oct 2019 – Sep 2024",
+    details: "",
   },
   {
     degree: "High School Diploma",

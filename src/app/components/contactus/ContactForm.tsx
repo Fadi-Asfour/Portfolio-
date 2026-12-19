@@ -1,8 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { FaCheckCircle, FaExclamationCircle, FaTimes } from "react-icons/fa";
+import {
+  FaCheckCircle,
+  FaExclamationCircle,
+  FaPaperPlane,
+  FaTimes,
+} from "react-icons/fa";
 
 interface ContactFormData {
   name: string;
@@ -27,12 +32,16 @@ const initialFormData: ContactFormData = {
 };
 
 const inputClass =
-  "w-full rounded-2xl border border-gray-300 bg-white px-4 py-2 focus:border-transparent focus:outline-none focus:ring-2 focus:ring-primary dark:border-gray-700 dark:bg-dark";
+  "w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-slate-500 transition-all duration-200 hover:border-white/20 focus:border-primary/60 focus:bg-white/[0.06] focus:outline-none focus:ring-2 focus:ring-primary/25 sm:text-base";
+
+const labelClass =
+  "mb-2 block font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [alert, setAlert] = useState<AlertState | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const showAlert = (type: "success" | "error", message: string) => {
     setAlert({ id: Date.now(), type, message });
@@ -141,13 +150,25 @@ export default function ContactForm() {
   return (
     <>
       <motion.div
-        className="rounded-2xl bg-white p-6 shadow-md dark:bg-dark/50"
-        initial={{ opacity: 0, x: 30 }}
-        whileInView={{ opacity: 1, x: 0 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: "some" }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.45, ease: "easeOut" }}
+        className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-950/60 p-6 shadow-[0_12px_40px_rgba(0,0,0,0.35)] backdrop-blur-md sm:p-8"
       >
-        <form onSubmit={handleSubmit} className="relative space-y-6">
+        {/* Subtle top blue hairline matching ContactUsSection */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent"
+        />
+
+        {/* Panel Eyebrow */}
+        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-xs text-slate-300">
+          <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_#007aff]" />
+          <span>Send a Message</span>
+        </div>
+
+        <form onSubmit={handleSubmit} className="relative space-y-5">
           {/* Honeypot checkbox (immune to browser URL autofill) */}
           <input
             type="checkbox"
@@ -159,42 +180,44 @@ export default function ContactForm() {
             className="hidden"
           />
 
-          <div>
-            <label htmlFor="name" className="mb-2 block text-sm font-medium">
-              Name
-            </label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              autoComplete="name"
-              value={formData.name}
-              onChange={handleChange}
-              required
-              placeholder="Your Name..."
-              className={inputClass}
-            />
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label htmlFor="name" className={labelClass}>
+                Name
+              </label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                autoComplete="name"
+                value={formData.name}
+                onChange={handleChange}
+                required
+                placeholder="Your name"
+                className={inputClass}
+              />
+            </div>
+
+            <div>
+              <label htmlFor="email" className={labelClass}>
+                Email
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                autoComplete="email"
+                value={formData.email}
+                onChange={handleChange}
+                required
+                placeholder="you@example.com"
+                className={inputClass}
+              />
+            </div>
           </div>
 
           <div>
-            <label htmlFor="email" className="mb-2 block text-sm font-medium">
-              Email
-            </label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              autoComplete="email"
-              value={formData.email}
-              onChange={handleChange}
-              required
-              placeholder="Your Email..."
-              className={inputClass}
-            />
-          </div>
-
-          <div>
-            <label htmlFor="message" className="mb-2 block text-sm font-medium">
+            <label htmlFor="message" className={labelClass}>
               Message
             </label>
             <textarea
@@ -204,21 +227,25 @@ export default function ContactForm() {
               maxLength={5000}
               value={formData.message}
               onChange={handleChange}
-              placeholder="Your Message..."
+              placeholder="Tell me about your project, role, or idea..."
               required
-              className={`${inputClass} h-32 min-h-32 max-h-48 resize-y`}
+              className={`${inputClass} min-h-36 max-h-56 resize-y`}
             />
           </div>
 
-          <motion.button
+          <button
             type="submit"
             disabled={isSubmitting}
-            className="btn btn-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
-            whileHover={isSubmitting ? undefined : { scale: 1.02 }}
-            whileTap={isSubmitting ? undefined : { scale: 0.98 }}
+            className="group inline-flex w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-gradient-to-r from-primary to-blue-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[0_6px_24px_rgba(0,122,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(0,122,255,0.5)] active:translate-y-0 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
           >
-            {isSubmitting ? "Sending..." : "Send Message"}
-          </motion.button>
+            <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
+            {!isSubmitting && (
+              <FaPaperPlane
+                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                aria-hidden="true"
+              />
+            )}
+          </button>
         </form>
       </motion.div>
 
@@ -229,30 +256,37 @@ export default function ContactForm() {
             key={alert.id}
             role={alert.type === "error" ? "alert" : "status"}
             aria-live="polite"
-            initial={{ opacity: 0, y: 24, scale: 0.95 }}
+            initial={
+              prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }
+            }
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 24, scale: 0.95 }}
+            exit={
+              prefersReducedMotion ? undefined : { opacity: 0, y: 24, scale: 0.96 }
+            }
             transition={{ duration: 0.25 }}
-            className={`fixed bottom-6 right-6 z-50 flex max-w-sm items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium text-white shadow-lg ${
+            className={`fixed right-6 bottom-6 z-50 flex max-w-sm items-center gap-3 rounded-xl border bg-slate-950/90 px-4 py-3.5 text-sm font-medium shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md ${
               alert.type === "success"
-                ? "border-green-500/40 bg-green-600"
-                : "border-red-500/40 bg-red-600"
+                ? "border-emerald-500/40 text-emerald-100"
+                : "border-rose-500/40 text-rose-100"
             }`}
           >
             {alert.type === "success" ? (
-              <FaCheckCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
+              <FaCheckCircle
+                className="h-5 w-5 shrink-0 text-emerald-400"
+                aria-hidden="true"
+              />
             ) : (
               <FaExclamationCircle
-                className="h-5 w-5 shrink-0"
+                className="h-5 w-5 shrink-0 text-rose-400"
                 aria-hidden="true"
               />
             )}
-            <span className="flex-1">{alert.message}</span>
+            <span className="flex-1 leading-snug">{alert.message}</span>
             <button
               type="button"
               onClick={() => setAlert(null)}
               aria-label="Close alert"
-              className="rounded p-1 transition hover:bg-white/20"
+              className="cursor-pointer rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
             >
               <FaTimes className="h-4 w-4" aria-hidden="true" />
             </button>

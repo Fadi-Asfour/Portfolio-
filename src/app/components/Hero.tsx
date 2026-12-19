@@ -65,13 +65,13 @@ const Hero = () => {
           className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-xs font-medium tracking-wide text-slate-200 backdrop-blur-md sm:text-sm"
         >
           <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_#007aff]" />
-          <span>Fadi Asfour</span>
+          <span className="text-3xl">Fadi Asfour</span>
         </motion.div>
 
         {/* Headline */}
         <motion.h1
           {...fadeUp(0.15)}
-          className="mb-5 text-3xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl"
+          className="mb-5 text-2xl font-extrabold tracking-tight text-white sm:text-5xl md:text-6xl"
         >
           <span className="bg-gradient-to-r from-primary via-blue-400 to-cyan-300 bg-clip-text text-transparent">
             Software Engineer, AI Specialist
