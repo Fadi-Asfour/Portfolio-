@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Navbar from "./components/Navbar";
 import AmbientBackground from "./components/ui/AmbientBackground";
-import { ThemeProvider } from "./context/ThemeContext";
 import "./globals.css";
+import CustomCursor from "./components/ui/CustomCursor";
+import { ThemeProvider } from "./context/ThemeContext";
 
 // import Footer from "./components/Footer";
 
@@ -33,6 +34,7 @@ export default function RootLayout({
       <body
         className={`bg-[#070c18] text-white transition-colors ${geistSans.variable} ${geistMono.variable}`}
       >
+        <CustomCursor />
         <ThemeProvider>
           <AmbientBackground />
           <Navbar />

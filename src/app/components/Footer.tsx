@@ -54,6 +54,9 @@ export default async function Footer() {
               </Link>
             </div>
           </div>
+          <p className="text-center text-sm text-secondary">
+            Built with ❤️ using React, TypeScript &amp; Tailwind CSS
+          </p>
         </div>
       </footer>
     </>

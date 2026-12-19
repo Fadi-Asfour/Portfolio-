@@ -4,7 +4,6 @@ import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { FaCalendarAlt, FaFileVideo } from "react-icons/fa";
 import { MdFileCopy } from "react-icons/md";
 
 const Certificates = () => {

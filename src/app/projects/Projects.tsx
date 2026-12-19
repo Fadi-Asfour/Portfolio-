@@ -7,7 +7,6 @@ import { useRef } from "react";
 import { FaFileVideo } from "react-icons/fa6";
 import { MdFileCopy } from "react-icons/md";
 import { CardBody, CardContainer, CardItem } from "../components/ui/3d-card";
-import { ButtonsCard } from "../components/ui/tailwindcss-buttons";
 import { projectsData } from "./data/projectsData";
 
 const Projects = () => {
@@ -30,7 +29,7 @@ const Projects = () => {
           className="flex items-center gap-4 px-6"
         >
           <h2 className="shrink-0 text-3xl font-[800] text-textWhite sm:text-5xl">
-            Main Projects
+            Important Projects
           </h2>
           <div className="mt-2 h-[4px] min-w-0 flex-grow bg-textWhite" />
         </motion.div>
@@ -60,15 +59,16 @@ const Projects = () => {
                     {item.description}
                   </CardItem>
                   {/* Image with Fixed Height */}
-                  <CardItem translateZ="100" className="w-full mt-4">
-                    <Image
-                      src={item.image}
-                      height={1000}
-                      width={1000}
-                      className="h-40 sm:h-44 md:h-48 w-full object-cover rounded-xl group-hover/card:shadow-xl"
-                      alt="thumbnail"
-                      priority
-                    />
+                  <CardItem translateZ="100" className="mt-4 w-full">
+                    <div className="flex h-44 sm:h-48 md:h-52 w-full items-center justify-center rounded-xl bg-slate-950/60 p-2 group-hover/card:shadow-xl">
+                      <Image
+                        src={item.image}
+                        height={1000}
+                        width={1000}
+                        className="h-full w-full object-contain"
+                        alt={item.title}
+                      />
+                    </div>
                   </CardItem>
                   <div className="flex flex-wrap gap-2 mt-4 mb-4">
                     {item.technologies.map((tech) => (
