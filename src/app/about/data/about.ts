@@ -82,7 +82,7 @@ export const languagesList: LanguageItem[] = [
   { name: "Arabic", level: "Native" },
   { name: "English", level: "Full Professional (IELTS Band 7 · C1)" },
   { name: "French", level: "Limited Proficiency (A2)" },
-  { name: "German", level: "Basic (A1)" },
+  { name: "German", level: "Basic (A2)" },
 ];
 
 export const extraInfo = {

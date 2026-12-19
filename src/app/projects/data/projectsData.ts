@@ -1,4 +1,4 @@
-import { Project } from "../types";
+import { Project } from "@/app/projects/types";
 
 export const projectsData: Project[] = [
   // {
@@ -26,7 +26,7 @@ export const projectsData: Project[] = [
   //   description:
   //     "High-performance electronic payment mobile application built at SandLogix Company using Flutter and Clean Architecture, focused on scalability, state management, security, and smooth user experience.",
   //   technologies: ["Flutter", "Dart", "Clean Architecture", "Agile"],
-  //   projectLink: "",
+  //   projectLink: "https://shamcash.sy/en",
   //   demoLink: "",
   //   image: "/projects/shamcash.png",
   //   category: "Mobile",
@@ -94,7 +94,7 @@ export const projectsData: Project[] = [
     description:
       "End-to-end search engine evaluated across Clinical and Antique benchmark datasets. Built a modular pipeline handling text preprocessing, vector embeddings, and TF-IDF cosine similarity ranking to serve top-10 search results via an API gateway.",
     technologies: ["Python", "FastAPI", "ChromaDB", "NLTK", "Gensim", "TF-IDF"],
-    projectLink: "",
+    projectLink: "https://github.com/Fadi-Asfour/Search-Engine",
     demoLink: "",
     image: "/projects/search_engine.png",
     category: "AI & Research",
@@ -104,7 +104,8 @@ export const projectsData: Project[] = [
     description:
       "Encrypted TCP/IP client-server platform connecting universities, students, and professors with multi-threading. Enforces authentication, confidentiality, and data integrity using PGP, digital signatures, and certificate-based verification.",
     technologies: ["Python", "SQLite", "TCP/IP", "PGP", "Digital Signatures"],
-    projectLink: "",
+    projectLink:
+      "https://github.com/Fadi-Asfour/University-Server-ISS-Implementation-",
     demoLink: "",
     image: "/projects/secure_multi_threaded_client_server_system.jpeg",
     category: "Systems & Security",
@@ -189,8 +190,9 @@ export const projectsData: Project[] = [
     description:
       "E-store mobile application built with Flutter in late 2021 featuring product browsing, shopping workflows, and clean mobile UI patterns.",
     technologies: ["Flutter", "Dart", "REST API"],
-    projectLink: "",
-    demoLink: "",
+    projectLink: "https://github.com/Fadi-Asfour/Shop-App",
+    demoLink:
+      "https://drive.google.com/file/d/1TKoFNp0mYwx24vnXQ0VXYA0I-XW1RJIb/view?usp=sharing",
     image: "/projects/online-shopping.png",
     category: "Mobile",
   },

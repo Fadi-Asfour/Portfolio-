@@ -11,7 +11,22 @@ export interface ExperienceItem {
 }
 
 export const EXPERIENCES: ExperienceItem[] = [
+
   {
+    id: "DamascusUniversity",
+    shortName: "Damascus University",
+    company: "Damascus University",
+    location: "Damascus, Syria",
+    role: "Teaching Assistant",
+    employmentType: "Part-time",
+    date: "April 2025 - Present",
+    tasks: [
+      "Instruct and lead lab sessions for Algorithms 1, and evaluate student assignments and exams.",
+      "Previously mentored and assessed third-year undergraduate student project teams.",
+    ],
+    technologies: "Algorithms, Data Structures, Software Engineering",
+  },
+    {
     id: "UBC",
     shortName: "UBC",
     company: "University of British Columbia",
@@ -39,20 +54,6 @@ export const EXPERIENCES: ExperienceItem[] = [
       "Train, support, and provide feedback to fellow instructors to ensure effective teaching and a consistent learning experience.",
     ],
     technologies: "Python, AI, Web Development",
-  },
-  {
-    id: "DamascusUniversity",
-    shortName: "Damascus University",
-    company: "Damascus University",
-    location: "Damascus, Syria",
-    role: "Teaching Assistant",
-    employmentType: "Part-time",
-    date: "April 2025 - Present",
-    tasks: [
-      "Instruct and lead lab sessions for Algorithms 1, and evaluate student assignments and exams.",
-      "Previously mentored and assessed third-year undergraduate student project teams.",
-    ],
-    technologies: "Algorithms, Data Structures, Software Engineering",
   },
   {
     id: "PaperAirplanes",

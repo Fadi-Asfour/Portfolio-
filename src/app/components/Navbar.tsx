@@ -1,8 +1,6 @@
 "use client";
 import {
   Bars3Icon,
-  MoonIcon,
-  SunIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "framer-motion";
