@@ -99,10 +99,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark scroll-smooth" suppressHydrationWarning>
-      <body
-        className={`bg-slate-950 font-sans text-white antialiased selection:bg-primary/30 selection:text-white transition-colors ${geistSans.variable} ${geistMono.variable}`}
-      >
+<html
+  lang="en"
+  className={`dark scroll-smooth ${geistSans.variable} ${geistMono.variable}`}
+  suppressHydrationWarning
+>
+  <body className="bg-slate-950 font-sans text-white antialiased selection:bg-primary/30 selection:text-white transition-colors">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

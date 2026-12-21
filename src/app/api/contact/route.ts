@@ -10,7 +10,6 @@ const rateLimitMaxRequests = 5;
 
 const rateLimitStore = new Map<string, RateLimitEntry>();
 
-
 function getClientIp(request: NextRequest) {
   return (
     request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
@@ -116,7 +115,10 @@ export async function POST(request: NextRequest) {
     };
 
     if (!response.ok || !result.success) {
-      console.error("Web3Forms submission failed.", result.message);
+      console.error(
+        "Web3Forms submission failed.",
+        // , result.message
+      );
       return NextResponse.json(
         { error: "Failed to send message." },
         { status: 500 },
@@ -124,8 +126,8 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json({ success: true });
-  } catch (error) {
-    console.error("Web3Forms request failed.", error);
+  } catch {
+    console.error("Web3Forms request failed."); //error
     return NextResponse.json(
       { error: "Failed to send message." },
       { status: 500 },

@@ -18,7 +18,7 @@ export interface SkillCategory {
 export const technicalSkills: SkillCategory[] = [
   {
     header: "Programming Languages",
-    elements: ["Dart", "Python", "TypeScript & JavaScript", "Java", "C++"],
+    elements: ["Dart", "Python", "TypeScript & JavaScript", "Java", "C++", "Prolog"],
     icon: "code",
   },
   {

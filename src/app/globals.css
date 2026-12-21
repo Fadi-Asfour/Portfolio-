@@ -7,13 +7,14 @@
   --color-light: #f9fafb;
   --color-text: #000000;
   --color-bg: #ffffff;
-
-  --font-sans: "Inter", sans-serif;
-
   --animation-fade-in: fadeIn 0.5s ease-in-out;
   --animation-slide-up: slideUp 0.5s ease-in-out;
 }
 
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+}
 @custom-variant dark (&:where(.dark, .dark *));
 
 a {

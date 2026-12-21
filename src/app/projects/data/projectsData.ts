@@ -85,7 +85,8 @@ export const projectsData: Project[] = [
       "Full-ecosystem freelancing platform supervised by Peak Link Company for Syrian freelancers and stakeholders across mobile, web, and operations dashboard apps. Led a 5-member team in project management, system analysis, and Flutter mobile/dashboard development.",
     technologies: ["Flutter", "React", "Laravel", "System Analysis"],
     projectLink: "",
-    demoLink: "https://drive.google.com/file/d/1pwi9dcrxoqPwY83vcwi9ECcshRlLDh4E/view?usp=sharing",
+    demoLink:
+      "https://drive.google.com/file/d/1pwi9dcrxoqPwY83vcwi9ECcshRlLDh4E/view?usp=sharing",
     image: "/projects/kafo.jpg",
     category: "Mobile & Web",
   },
@@ -123,7 +124,8 @@ export const projectsData: Project[] = [
       "Dio",
     ],
     projectLink: "",
-    demoLink: "",
+    demoLink:
+      "https://drive.google.com/drive/folders/1D4OnB3csdvahaV4rxXUzCj4AklwiKZyR?usp=sharing",
     image: "/projects/blind_care_association.jpeg",
     category: "Mobile",
   },
