@@ -2,6 +2,7 @@
 
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
@@ -75,12 +76,16 @@ export default function Navbar() {
             onClick={() => handleLinkClick("#home")}
             className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl"
           >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_10px_#007aff]" />
-            </span>
+            <Image
+              src="/fadi_logo.png"
+              alt="Fadi Asfour logo"
+              width={36}
+              height={36}
+              priority
+              className="h-9 w-9 shrink-0 rounded-lg object-contain drop-shadow-[0_0_8px_rgba(0,122,255,0.4)] transition-transform duration-200 group-hover:scale-105"
+            />
             <span className="bg-gradient-to-r from-slate-900 via-primary to-blue-600 bg-clip-text text-transparent transition-opacity group-hover:opacity-90 dark:from-white dark:via-blue-100 dark:to-primary">
-              Fadi Portfolio&trade;
+              Fadi Asfour&trade;
             </span>
           </Link>
 

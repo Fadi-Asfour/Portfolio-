@@ -26,7 +26,10 @@ export const aboutBio = {
   headline: "Software Engineer, AI Researcher & Educator",
   paragraphs: [
     "I am a Software Engineer and Teaching Assistant at Damascus University with industry experience building scalable mobile and web systems using Flutter and Next.js. I have led cross-functional development teams and delivered production applications grounded in clean architecture and Agile workflows.",
-    "Beyond engineering, I collaborate on Arabic micro-dialect speech research (UBC CINNAMON Project), teach Python, algorithms, AI, and web development, and sharpen my algorithmic thinking through ICPC/ACPC competitive programming.",
+    "Beyond engineering, I teach Python, algorithms, AI, and web development, and sharpen my algorithmic thinking through ICPC/ACPC competitive programming.",
+
+    //     "I am a Software Engineer and Teaching Assistant at Damascus University with industry experience building scalable mobile and web systems using Flutter and Next.js. I have led cross-functional development teams and delivered production applications grounded in clean architecture and Agile workflows.",
+    // "Beyond engineering, I collaborate on Arabic micro-dialect speech research (UBC CINNAMON Project), teach Python, algorithms, AI, and web development, and sharpen my algorithmic thinking through ICPC/ACPC competitive programming.",
   ],
   resume: {
     title: "View Resume",
@@ -52,7 +55,7 @@ export const educationList: EducationItem[] = [
   {
     degree: "High School Diploma",
     institution: "Alsaade Private School, Damascus, Syria",
-    period: "Sep 2018 – Jul 2019",
+    period: "Sep 2018 – Aug 2019",
     details: "Final Grade: 92.66%",
   },
 ];

@@ -66,7 +66,7 @@ export const projectsData: Project[] = [
   {
     title: "General Budget System: National Budget Management",
     description:
-      "Private / Confidential. Electronic government platform designed to manage and present the General Budget of the Syrian Arab Republic. Organizes financial data, tracks budget items, and generates reliable reports with clear data visualization, role-based access control, and strict data consistency to support transparent financial planning.",
+      "Private / Confidential. Digital government platform designed to manage and present the General Budget of the Syrian Arab Republic. Organizes financial data, tracks budget items, and generates reliable reports with clear data visualization, role-based access control, and strict data consistency to support transparent financial planning.",
     technologies: [
       "Next.js",
       "React",
@@ -85,7 +85,7 @@ export const projectsData: Project[] = [
       "Full-ecosystem freelancing platform supervised by Peak Link Company for Syrian freelancers and stakeholders across mobile, web, and operations dashboard apps. Led a 5-member team in project management, system analysis, and Flutter mobile/dashboard development.",
     technologies: ["Flutter", "React", "Laravel", "System Analysis"],
     projectLink: "",
-    demoLink: "",
+    demoLink: "https://drive.google.com/file/d/1pwi9dcrxoqPwY83vcwi9ECcshRlLDh4E/view?usp=sharing",
     image: "/projects/kafo.jpg",
     category: "Mobile & Web",
   },

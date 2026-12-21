@@ -1,7 +1,7 @@
 import BackToTop from "@/general_components/BackToTop";
 import Link from "next/link";
 import { FaEnvelope, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
-
+import Image from "next/image";
 const socialLinks = [
   {
     href: "https://github.com/Fadi-Asfour",
@@ -47,12 +47,29 @@ export default function Footer() {
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             {/* Brand */}
             <div className="text-center md:text-left">
-              <Link
+              {/* <Link
                 href="#home"
                 className="group inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight"
               >
                 <span className="h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_10px_#007aff]" />
                 <span className="bg-gradient-to-r from-white via-blue-100 to-primary bg-clip-text text-transparent transition-opacity group-hover:opacity-90">
+                  Fadi Asfour&trade;
+                </span>
+              </Link> */}
+              <Link
+                href="#home"
+                // onClick={() => handleLinkClick("#home")}
+                className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl"
+              >
+                <Image
+                  src="/fadi_logo.png"
+                  alt="Fadi Asfour logo"
+                  width={36}
+                  height={36}
+                  priority
+                  className="h-9 w-9 shrink-0 rounded-lg object-contain drop-shadow-[0_0_8px_rgba(0,122,255,0.4)] transition-transform duration-200 group-hover:scale-105"
+                />
+                <span className="bg-gradient-to-r from-slate-900 via-primary to-blue-600 bg-clip-text text-transparent transition-opacity group-hover:opacity-90 dark:from-white dark:via-blue-100 dark:to-primary">
                   Fadi Asfour&trade;
                 </span>
               </Link>

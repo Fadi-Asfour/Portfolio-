@@ -64,8 +64,19 @@ const Hero = () => {
           {...fadeUp(0.08)}
           className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-xs font-medium tracking-wide text-slate-200 backdrop-blur-md sm:text-sm"
         >
-          <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_#007aff]" />
-          <span className="text-3xl">Fadi Asfour</span>
+          {/* <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_#007aff]" />
+          <span className="text-3xl">Fadi Asfour</span> */}
+              <Image
+                  src="/fadi_logo.png"
+                  alt="Fadi Asfour logo"
+                  width={36}
+                  height={36}
+                  priority
+                  className="h-9 w-9 shrink-0 rounded-lg object-contain drop-shadow-[0_0_8px_rgba(0,122,255,0.4)] transition-transform duration-200 group-hover:scale-105"
+                />
+                <span className="text-3xl bg-gradient-to-r from-slate-900 via-primary to-blue-600 bg-clip-text text-transparent transition-opacity group-hover:opacity-90 dark:from-white dark:via-blue-100 dark:to-primary">
+                  Fadi Asfour
+                </span>
         </motion.div>
 
         {/* Headline */}
