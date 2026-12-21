@@ -88,9 +88,9 @@ const SkillsSection = () => {
                   </h3>
                 </div>
 
-                <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-xs text-slate-400">
+                {/* <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-0.5 font-mono text-xs text-slate-400">
                   {String(skill.elements.length)}
-                </span>
+                </span> */}
               </div>
 
               {/* Skill Chips */}

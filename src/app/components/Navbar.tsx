@@ -4,7 +4,7 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 const navItems = [
   { href: "#home", label: "Home" },
@@ -25,10 +25,37 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState("#home");
   const [isScrolled, setIsScrolled] = useState(false);
 
+  const isClickScrollingRef = useRef(false);
+  const scrollUnlockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+
   useEffect(() => {
+    const clearUnlockTimer = () => {
+      if (scrollUnlockTimerRef.current) {
+        clearTimeout(scrollUnlockTimerRef.current);
+        scrollUnlockTimerRef.current = null;
+      }
+    };
+
+    const cancelClickScroll = () => {
+      if (!isClickScrollingRef.current) return;
+      isClickScrollingRef.current = false;
+      clearUnlockTimer();
+    };
+
     const handleScroll = () => {
       const scrollY = window.scrollY;
       setIsScrolled(scrollY > 20);
+
+      // Pause scroll-spy while smooth-scrolling to a clicked section
+      if (isClickScrollingRef.current) {
+        clearUnlockTimer();
+        scrollUnlockTimerRef.current = setTimeout(() => {
+          isClickScrollingRef.current = false;
+        }, 150);
+        return;
+      }
 
       // Highlight Contact when near the bottom of the page
       if (
@@ -51,12 +78,43 @@ export default function Navbar() {
 
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    window.addEventListener("wheel", cancelClickScroll, { passive: true });
+    window.addEventListener("touchstart", cancelClickScroll, { passive: true });
+
+    return () => {
+      clearUnlockTimer();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("wheel", cancelClickScroll);
+      window.removeEventListener("touchstart", cancelClickScroll);
+    };
   }, []);
 
-  const handleLinkClick = (href: string) => {
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+  ) => {
+    const targetId = href.slice(1);
+    const targetEl = document.getElementById(targetId);
+
     setActiveSection(href);
     setIsMobileMenuOpen(false);
+
+    // If on another route (e.g. /image-viewer), let Next.js navigate to /#section
+    if (!targetEl) return;
+
+    e.preventDefault();
+    isClickScrollingRef.current = true;
+
+    if (scrollUnlockTimerRef.current) {
+      clearTimeout(scrollUnlockTimerRef.current);
+    }
+    // Fallback unlock in case the page is already at the target position
+    scrollUnlockTimerRef.current = setTimeout(() => {
+      isClickScrollingRef.current = false;
+    }, 800);
+
+    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", href);
   };
 
   return (
@@ -72,8 +130,8 @@ export default function Navbar() {
         <div className="flex h-16 items-center justify-between px-4 sm:px-6">
           {/* Brand Logo */}
           <Link
-            href="#home"
-            onClick={() => handleLinkClick("#home")}
+            href="/#home"
+            onClick={(e) => handleLinkClick(e, "#home")}
             className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl"
           >
             <Image
@@ -96,8 +154,8 @@ export default function Navbar() {
               return (
                 <Link
                   key={item.href}
-                  href={item.href}
-                  onClick={() => handleLinkClick(item.href)}
+                  href={`/${item.href}`}
+                  onClick={(e) => handleLinkClick(e, item.href)}
                   className={`relative rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-200 ${
                     isActive
                       ? "text-primary dark:text-white"
@@ -124,8 +182,8 @@ export default function Navbar() {
           {/* Desktop Contact CTA */}
           <div className="hidden md:flex">
             <Link
-              href="#contact"
-              onClick={() => handleLinkClick("#contact")}
+              href="/#contact"
+              onClick={(e) => handleLinkClick(e, "#contact")}
               className={`rounded-full px-5 py-2 text-sm font-semibold text-white transition-all duration-200 ${
                 activeSection === "#contact"
                   ? "bg-primary shadow-[0_0_24px_rgba(0,122,255,0.55)] ring-2 ring-blue-300/60"
@@ -176,8 +234,8 @@ export default function Navbar() {
                       transition={{ delay: index * 0.04, duration: 0.2 }}
                     >
                       <Link
-                        href={item.href}
-                        onClick={() => handleLinkClick(item.href)}
+                        href={`/${item.href}`}
+                        onClick={(e) => handleLinkClick(e, item.href)}
                         className={`block rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
                           isActive
                             ? "border border-primary/30 bg-primary/15 text-primary dark:text-white"
@@ -197,8 +255,8 @@ export default function Navbar() {
                   className="pt-2"
                 >
                   <Link
-                    href="#contact"
-                    onClick={() => handleLinkClick("#contact")}
+                    href="/#contact"
+                    onClick={(e) => handleLinkClick(e, "#contact")}
                     className="block rounded-xl bg-gradient-to-r from-primary to-blue-500 px-4 py-2.5 text-center text-sm font-semibold text-white shadow-[0_4px_16px_rgba(0,122,255,0.3)] transition-opacity hover:opacity-95"
                   >
                     Contact
