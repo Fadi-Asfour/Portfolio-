@@ -28,7 +28,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://fadiasfour.tech"),
+  metadataBase: new URL("https://fadiasfour.me"),
   title: {
     default:
       "Fadi Asfour | Software Engineer, AI Specialist & Teaching Assistant",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     "NLP Research",
     "Teaching Assistant",
   ],
-  authors: [{ name: "Fadi Asfour", url: "https://fadiasfour.tech" }],
+  authors: [{ name: "Fadi Asfour", url: "https://fadiasfour.me" }],
   creator: "Fadi Asfour",
   alternates: {
     canonical: "/",
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://fadiasfour.tech",
+    url: "https://fadiasfour.me",
     siteName: "Fadi Asfour Portfolio",
     title: "Fadi Asfour | Software Engineer & AI Specialist",
     description:
@@ -85,7 +85,7 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Fadi Asfour",
-  url: "https://fadiasfour.tech",
+  url: "https://fadiasfour.me",
   jobTitle: "Software Engineer, AI Specialist & Teaching Assistant",
   sameAs: [
     "https://github.com/Fadi-Asfour",
