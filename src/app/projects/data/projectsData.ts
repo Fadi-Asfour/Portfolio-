@@ -171,6 +171,27 @@ export const projectsData: Project[] = [
     category: "Mobile & AI",
   },
   {
+    title: "Anti-Ants: 3D OpenGL Game",
+    description:
+      "Third-year university Computer Graphics 3D game developed in C++ using the legacy OpenGL library. Players grab a weapon and defend their PC against an invading swarm of chaotic ants before they take over the system.",
+    technologies: ["C++", "OpenGL", "3D Graphics", "Game Development"],
+    projectLink: "https://github.com/Fadi-Asfour/Anti_Ants",
+    demoLink:
+      "https://drive.google.com/file/d/1N_8MIqcpQumNlzjL3NdyCSM9h26cpkU1/view?usp=sharing",
+    image: "/projects/anti_ants.jpg",
+    category: "3D & Graphics",
+  },
+  {
+    title: "Space Rocket Simulation",
+    description:
+      "Interactive 3D space rocket simulation built with the Three.js library, rendering 3D environments and rocket launch mechanics directly in the browser.",
+    technologies: ["Three.js", "JavaScript", "WebGL", "3D Simulation"],
+    projectLink: "https://github.com/Fadi-Asfour/Space-Rocket-Simulation",
+    demoLink: "",
+    image: "/projects/space_rocket.png",
+    category: "3D & Graphics",
+  },
+  {
     title: "Vigor: Home Workout App",
     description:
       "Home workout mobile application developed with Flutter in mid-2022 featuring workout planning, exercise tracking, and device sensor integration.",

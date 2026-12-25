@@ -4,6 +4,7 @@ import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
 
 const navItems = [
@@ -20,7 +21,12 @@ const allSectionIds = [
   "contact",
 ];
 
+const NAVBAR_OFFSET = 96;
+
 export default function Navbar() {
+  const pathname = usePathname();
+  const router = useRouter();
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("#home");
   const [isScrolled, setIsScrolled] = useState(false);
@@ -29,19 +35,26 @@ export default function Navbar() {
   const scrollUnlockTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
+  const pendingScrollTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
 
   useEffect(() => {
-    const clearUnlockTimer = () => {
+    const clearTimers = () => {
       if (scrollUnlockTimerRef.current) {
         clearTimeout(scrollUnlockTimerRef.current);
         scrollUnlockTimerRef.current = null;
+      }
+      if (pendingScrollTimerRef.current) {
+        clearTimeout(pendingScrollTimerRef.current);
+        pendingScrollTimerRef.current = null;
       }
     };
 
     const cancelClickScroll = () => {
       if (!isClickScrollingRef.current) return;
       isClickScrollingRef.current = false;
-      clearUnlockTimer();
+      clearTimers();
     };
 
     const handleScroll = () => {
@@ -50,7 +63,9 @@ export default function Navbar() {
 
       // Pause scroll-spy while smooth-scrolling to a clicked section
       if (isClickScrollingRef.current) {
-        clearUnlockTimer();
+        if (scrollUnlockTimerRef.current) {
+          clearTimeout(scrollUnlockTimerRef.current);
+        }
         scrollUnlockTimerRef.current = setTimeout(() => {
           isClickScrollingRef.current = false;
         }, 150);
@@ -79,13 +94,13 @@ export default function Navbar() {
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("wheel", cancelClickScroll, { passive: true });
-    window.addEventListener("touchstart", cancelClickScroll, { passive: true });
+    window.addEventListener("touchmove", cancelClickScroll, { passive: true });
 
     return () => {
-      clearUnlockTimer();
+      clearTimers();
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("wheel", cancelClickScroll);
-      window.removeEventListener("touchstart", cancelClickScroll);
+      window.removeEventListener("touchmove", cancelClickScroll);
     };
   }, []);
 
@@ -93,28 +108,57 @@ export default function Navbar() {
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string,
   ) => {
+    e.preventDefault();
+
     const targetId = href.slice(1);
-    const targetEl = document.getElementById(targetId);
+    const wasMobileOpen = isMobileMenuOpen;
 
     setActiveSection(href);
     setIsMobileMenuOpen(false);
 
-    // If on another route (e.g. /image-viewer), let Next.js navigate to /#section
+    // If on another route (e.g. /image-viewer), navigate back to the homepage section
+    if (pathname !== "/") {
+      router.push(`/${href}`);
+      return;
+    }
+
+    const targetEl = document.getElementById(targetId);
     if (!targetEl) return;
 
-    e.preventDefault();
     isClickScrollingRef.current = true;
 
     if (scrollUnlockTimerRef.current) {
       clearTimeout(scrollUnlockTimerRef.current);
     }
-    // Fallback unlock in case the page is already at the target position
-    scrollUnlockTimerRef.current = setTimeout(() => {
-      isClickScrollingRef.current = false;
-    }, 800);
+    if (pendingScrollTimerRef.current) {
+      clearTimeout(pendingScrollTimerRef.current);
+    }
 
-    targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.replaceState(null, "", href);
+    const performScroll = () => {
+      const top =
+        targetId === "home"
+          ? 0
+          : targetEl.getBoundingClientRect().top +
+            window.scrollY -
+            NAVBAR_OFFSET;
+
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: "smooth",
+      });
+
+      // Fallback unlock in case the page is already at the target position
+      scrollUnlockTimerRef.current = setTimeout(() => {
+        isClickScrollingRef.current = false;
+      }, 900);
+    };
+
+    if (wasMobileOpen) {
+      // Wait for the mobile menu exit animation (0.15s) so mobile browsers don't cancel scroll
+      pendingScrollTimerRef.current = setTimeout(performScroll, 180);
+    } else {
+      performScroll();
+    }
   };
 
   return (
@@ -220,7 +264,7 @@ export default function Navbar() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.25, ease: "easeInOut" }}
+              transition={{ duration: 0.15, ease: "easeInOut" }}
               className="overflow-hidden border-t border-slate-200/70 dark:border-white/10 md:hidden"
             >
               <div className="space-y-1.5 px-4 py-4">
@@ -231,7 +275,7 @@ export default function Navbar() {
                       key={item.href}
                       initial={{ opacity: 0, x: -12 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.04, duration: 0.2 }}
+                      transition={{ delay: index * 0.03, duration: 0.18 }}
                     >
                       <Link
                         href={`/${item.href}`}
@@ -251,7 +295,7 @@ export default function Navbar() {
                 <motion.div
                   initial={{ opacity: 0, x: -12 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: navItems.length * 0.04, duration: 0.2 }}
+                  transition={{ delay: navItems.length * 0.03, duration: 0.18 }}
                   className="pt-2"
                 >
                   <Link

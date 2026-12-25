@@ -3,6 +3,7 @@
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import React from "react";
 import { FaArrowRight, FaGithub, FaLinkedin } from "react-icons/fa";
 import { FaWhatsapp } from "react-icons/fa6";
 
@@ -24,6 +25,8 @@ const socialLinks = [
   },
 ];
 
+const NAVBAR_OFFSET = 96;
+
 const Hero = () => {
   const prefersReducedMotion = useReducedMotion();
 
@@ -35,6 +38,23 @@ const Hero = () => {
           animate: { opacity: 1, y: 0 },
           transition: { duration: 0.45, delay, ease: "easeOut" as const },
         };
+
+const handleScrollToSection = (
+  e: React.MouseEvent<HTMLAnchorElement>,
+  sectionId: string,
+) => {
+  const targetEl = document.getElementById(sectionId);
+  if (!targetEl) return;
+
+  e.preventDefault();
+  const top =
+    targetEl.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET;
+
+  window.scrollTo({
+    top: Math.max(0, top),
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+  });
+};
 
   return (
     <section
@@ -64,19 +84,17 @@ const Hero = () => {
           {...fadeUp(0.08)}
           className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.05] px-4 py-1.5 text-xs font-medium tracking-wide text-slate-200 backdrop-blur-md sm:text-sm"
         >
-          {/* <span className="h-2 w-2 rounded-full bg-primary shadow-[0_0_8px_#007aff]" />
-          <span className="text-3xl">Fadi Asfour</span> */}
-              <Image
-                  src="/fadi_logo.png"
-                  alt="Fadi Asfour logo"
-                  width={36}
-                  height={36}
-                  priority
-                  className="h-9 w-9 shrink-0 rounded-lg object-contain drop-shadow-[0_0_8px_rgba(0,122,255,0.4)] transition-transform duration-200 group-hover:scale-105"
-                />
-                <span className="text-3xl bg-gradient-to-r from-slate-900 via-primary to-blue-600 bg-clip-text text-transparent transition-opacity group-hover:opacity-90 dark:from-white dark:via-blue-100 dark:to-primary">
-                  Fadi Asfour
-                </span>
+          <Image
+            src="/fadi_logo.png"
+            alt="Fadi Asfour logo"
+            width={36}
+            height={36}
+            priority
+            className="h-9 w-9 shrink-0 rounded-lg object-contain drop-shadow-[0_0_8px_rgba(0,122,255,0.4)] transition-transform duration-200 group-hover:scale-105"
+          />
+          <span className="bg-gradient-to-r from-slate-900 via-primary to-blue-600 bg-clip-text text-3xl text-transparent transition-opacity group-hover:opacity-90 dark:from-white dark:via-blue-100 dark:to-primary">
+            Fadi Asfour
+          </span>
         </motion.div>
 
         {/* Headline */}
@@ -106,23 +124,17 @@ const Hero = () => {
           {...fadeUp(0.28)}
           className="flex w-full max-w-sm flex-col justify-center gap-3.5 sm:max-w-none sm:flex-row sm:gap-4"
         >
-          <Link
+          <a
             href="#projects"
-            className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-blue-500 px-8 py-1 text-sm font-semibold text-white shadow-[0_6px_24px_rgba(0,122,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(0,122,255,0.5)] sm:text-base"
+            onClick={(e) => handleScrollToSection(e, "projects")}
+            className="group inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-primary to-blue-500 px-8 py-3.5 text-sm font-semibold text-white shadow-[0_6px_24px_rgba(0,122,255,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_30px_rgba(0,122,255,0.5)] sm:text-base"
           >
             <span>Explore Projects</span>
             <FaArrowRight
-              className="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1"
+              className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
               aria-hidden="true"
             />
-          </Link>
-
-          {/* <Link
-            href="#contact"
-            className="inline-flex items-center justify-center rounded-2xl border border-white/15 bg-white/[0.06] px-8 py-3.5 text-sm font-semibold text-slate-100 backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/50 hover:bg-white/[0.12] hover:text-white sm:text-base"
-          >
-            Contact Me
-          </Link> */}
+          </a>
         </motion.div>
 
         {/* Social Links */}

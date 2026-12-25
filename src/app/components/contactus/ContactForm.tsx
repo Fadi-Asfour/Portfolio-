@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   FaCheckCircle,
   FaExclamationCircle,
@@ -41,7 +42,12 @@ export default function ContactForm() {
   const [formData, setFormData] = useState<ContactFormData>(initialFormData);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [alert, setAlert] = useState<AlertState | null>(null);
+  const [mounted, setMounted] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const showAlert = (type: "success" | "error", message: string) => {
     setAlert({ id: Date.now(), type, message });
@@ -121,14 +127,8 @@ export default function ContactForm() {
 
       setFormData(initialFormData);
       showAlert("success", "Message sent successfully!");
-    } catch (err) {
-      showAlert(
-        "error",
-        // err instanceof Error
-        //   ? err.message
-        //   :
-        "Failed to send message. Please try again.",
-      );
+    } catch {
+      showAlert("error", "Failed to send message. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -249,50 +249,58 @@ export default function ContactForm() {
         </form>
       </motion.div>
 
-      {/* Auto-dismissing Toast Alert */}
-      <AnimatePresence>
-        {alert && (
-          <motion.div
-            key={alert.id}
-            role={alert.type === "error" ? "alert" : "status"}
-            aria-live="polite"
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.96 }
-            }
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={
-              prefersReducedMotion ? undefined : { opacity: 0, y: 24, scale: 0.96 }
-            }
-            transition={{ duration: 0.25 }}
-            className={`fixed right-6 bottom-6 z-50 flex max-w-sm items-center gap-3 rounded-xl border bg-slate-950/90 px-4 py-3.5 text-sm font-medium shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md ${
-              alert.type === "success"
-                ? "border-emerald-500/40 text-emerald-100"
-                : "border-rose-500/40 text-rose-100"
-            }`}
-          >
-            {alert.type === "success" ? (
-              <FaCheckCircle
-                className="h-5 w-5 shrink-0 text-emerald-400"
-                aria-hidden="true"
-              />
-            ) : (
-              <FaExclamationCircle
-                className="h-5 w-5 shrink-0 text-rose-400"
-                aria-hidden="true"
-              />
+      {/* Auto-dismissing Toast Alert rendered at document.body */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {alert && (
+              <motion.div
+                key={alert.id}
+                role={alert.type === "error" ? "alert" : "status"}
+                aria-live="polite"
+                initial={
+                  prefersReducedMotion
+                    ? false
+                    : { opacity: 0, y: 24, scale: 0.96 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  prefersReducedMotion
+                    ? undefined
+                    : { opacity: 0, y: 24, scale: 0.96 }
+                }
+                transition={{ duration: 0.25 }}
+                className={`fixed right-4 bottom-4 left-4 z-[100] flex items-center gap-3 rounded-xl border bg-slate-950/95 px-4 py-3.5 text-sm font-medium shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md sm:right-6 sm:bottom-6 sm:left-auto sm:max-w-sm ${
+                  alert.type === "success"
+                    ? "border-emerald-500/40 text-emerald-100"
+                    : "border-rose-500/40 text-rose-100"
+                }`}
+              >
+                {alert.type === "success" ? (
+                  <FaCheckCircle
+                    className="h-5 w-5 shrink-0 text-emerald-400"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <FaExclamationCircle
+                    className="h-5 w-5 shrink-0 text-rose-400"
+                    aria-hidden="true"
+                  />
+                )}
+                <span className="flex-1 leading-snug">{alert.message}</span>
+                <button
+                  type="button"
+                  onClick={() => setAlert(null)}
+                  aria-label="Close alert"
+                  className="cursor-pointer rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <FaTimes className="h-4 w-4" aria-hidden="true" />
+                </button>
+              </motion.div>
             )}
-            <span className="flex-1 leading-snug">{alert.message}</span>
-            <button
-              type="button"
-              onClick={() => setAlert(null)}
-              aria-label="Close alert"
-              className="cursor-pointer rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
-            >
-              <FaTimes className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </motion.div>
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </>
   );
 }
