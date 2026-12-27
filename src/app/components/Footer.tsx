@@ -1,33 +1,7 @@
+import { socialLinks } from "@/app/data/socialLinks";
 import BackToTop from "@/general_components/BackToTop";
-import Link from "next/link";
-import { FaEnvelope, FaGithub, FaLinkedin, FaWhatsapp } from "react-icons/fa";
 import Image from "next/image";
-const socialLinks = [
-  {
-    href: "https://github.com/Fadi-Asfour",
-    label: "GitHub Profile",
-    icon: FaGithub,
-    external: true,
-  },
-  {
-    href: "https://www.linkedin.com/in/fadi-asfour",
-    label: "LinkedIn Profile",
-    icon: FaLinkedin,
-    external: true,
-  },
-  {
-    href: "https://wa.me/+963936778940",
-    label: "WhatsApp Contact",
-    icon: FaWhatsapp,
-    external: true,
-  },
-  {
-    href: "mailto:fadi.asfour77@gmail.com",
-    label: "Send Email",
-    icon: FaEnvelope,
-    external: false,
-  },
-];
+import Link from "next/link";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -47,18 +21,8 @@ export default function Footer() {
           <div className="flex flex-col items-center justify-between gap-6 md:flex-row">
             {/* Brand */}
             <div className="text-center md:text-left">
-              {/* <Link
-                href="#home"
-                className="group inline-flex items-center gap-2.5 text-xl font-extrabold tracking-tight"
-              >
-                <span className="h-2.5 w-2.5 rounded-full bg-primary shadow-[0_0_10px_#007aff]" />
-                <span className="bg-gradient-to-r from-white via-blue-100 to-primary bg-clip-text text-transparent transition-opacity group-hover:opacity-90">
-                  Fadi Asfour&trade;
-                </span>
-              </Link> */}
               <Link
                 href="#home"
-                // onClick={() => handleLinkClick("#home")}
                 className="group flex items-center gap-2.5 text-lg font-extrabold tracking-tight sm:text-xl"
               >
                 <Image
@@ -74,7 +38,7 @@ export default function Footer() {
                 </span>
               </Link>
               <p className="mt-2 max-w-xs text-sm text-slate-400">
-                &copy; {year} Fadi Portfolio. All rights reserved.{" "}
+                &copy; {year} Fadi Portfolio. All rights reserved.
               </p>
             </div>
 
@@ -96,7 +60,7 @@ export default function Footer() {
           </div>
 
           {/* Bottom Bar: Copyright & Tech Stack */}
-          <div className="mt-2 flex flex-col items-center justify-between gap-1 border-t border-white/10 pt-2 text-xs text-slate-400 sm:flex-row sm:text-sm"></div>
+          <div className="mt-2 flex flex-col items-center justify-between gap-1 border-t border-white/10 pt-2 text-xs text-slate-400 sm:flex-row sm:text-sm" />
         </div>
       </footer>
     </>

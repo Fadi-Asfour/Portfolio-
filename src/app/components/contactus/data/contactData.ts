@@ -18,8 +18,8 @@ export const contactInfo: ContactInfoItem[] = [
   {
     id: "email",
     label: "Email",
-    value: "fadi.asfour77@gmail.com",
-    href: "mailto:fadi.asfour77@gmail.com",
+    value: "contact@fadiasfour.me",
+    href: "mailto:contact@fadiasfour.me",
     icon: "email",
   },
   {
