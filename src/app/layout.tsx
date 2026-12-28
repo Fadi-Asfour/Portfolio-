@@ -5,7 +5,8 @@ import AmbientBackground from "./components/ui/AmbientBackground";
 import CustomCursor from "./components/ui/CustomCursor";
 import { ThemeProvider } from "./context/ThemeContext";
 import "./globals.css";
-
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -99,12 +100,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-<html
-  lang="en"
-  className={`dark scroll-smooth ${geistSans.variable} ${geistMono.variable}`}
-  suppressHydrationWarning
->
-  <body className="bg-slate-950 font-sans text-white antialiased selection:bg-primary/30 selection:text-white transition-colors">
+    <html
+      lang="en"
+      className={`dark scroll-smooth ${geistSans.variable} ${geistMono.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="bg-slate-950 font-sans text-white antialiased selection:bg-primary/30 selection:text-white transition-colors">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -115,6 +116,8 @@ export default function RootLayout({
           <Navbar />
           <main className="relative z-10 min-h-screen">{children}</main>
         </ThemeProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

@@ -3,13 +3,20 @@
 import { socialLinks } from "@/app/data/socialLinks";
 import { motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { FaArrowRight } from "react-icons/fa";
 
 const NAVBAR_OFFSET = 96;
 
 const Hero = () => {
   const prefersReducedMotion = useReducedMotion();
+  const scrollCleanupRef = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    return () => {
+      scrollCleanupRef.current?.();
+    };
+  }, []);
 
   const fadeUp = (delay: number) =>
     prefersReducedMotion
@@ -24,17 +31,72 @@ const Hero = () => {
     e: React.MouseEvent<HTMLAnchorElement>,
     sectionId: string,
   ) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+
     const targetEl = document.getElementById(sectionId);
     if (!targetEl) return;
 
     e.preventDefault();
-    const top =
-      targetEl.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET;
+    scrollCleanupRef.current?.();
 
-    window.scrollTo({
-      top: Math.max(0, top),
-      behavior: prefersReducedMotion ? "auto" : "smooth",
-    });
+    const top = Math.max(
+      0,
+      targetEl.getBoundingClientRect().top + window.scrollY - NAVBAR_OFFSET,
+    );
+    const nextUrl = `/#${sectionId}`;
+
+    const updateUrl = () => {
+      if (window.location.pathname + window.location.hash !== nextUrl) {
+        window.history.replaceState(window.history.state, "", nextUrl);
+      }
+    };
+
+    if (prefersReducedMotion || Math.abs(top - window.scrollY) < 2) {
+      window.scrollTo({ top, behavior: "auto" });
+      updateUrl();
+      return;
+    }
+
+    let done = false;
+    let settleTimer: ReturnType<typeof setTimeout>;
+
+    const cleanup = () => {
+      clearTimeout(settleTimer);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scrollend", finish);
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchmove", cancel);
+      if (scrollCleanupRef.current === cleanup) {
+        scrollCleanupRef.current = null;
+      }
+    };
+
+    const finish = () => {
+      if (done) return;
+      done = true;
+      cleanup();
+      updateUrl();
+    };
+
+    const cancel = () => {
+      if (done) return;
+      done = true;
+      cleanup();
+    };
+
+    const onScroll = () => {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(finish, 150);
+    };
+
+    scrollCleanupRef.current = cleanup;
+    settleTimer = setTimeout(finish, 900);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scrollend", finish, { once: true });
+    window.addEventListener("wheel", cancel, { passive: true, once: true });
+    window.addEventListener("touchmove", cancel, { passive: true, once: true });
+
+    window.scrollTo({ top, behavior: "smooth" });
   };
 
   return (
