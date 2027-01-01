@@ -200,7 +200,7 @@ export default function CustomCursor() {
         className="pointer-events-none fixed top-0 left-0 z-[9998] -mt-5 -ml-5 h-10 w-10 rounded-full border-[1.5px] will-change-transform"
       />
 
-      {/* Precision center 4-pointed star */}
+{/* Precision center 4-pointed star */}
       <motion.div
         aria-hidden="true"
         style={{ x: mouseX, y: mouseY }}
@@ -208,14 +208,22 @@ export default function CustomCursor() {
           opacity: isShown ? 1 : 0,
           scale: starScale,
           rotate: starRotate,
+          color: isHovering
+            ? "rgba(248, 250, 252, 1)"
+            : "rgba(56, 189, 248, 1)",
+          filter: isHovering
+            ? "drop-shadow(0 0 10px rgba(248, 250, 252, 0.95))"
+            : "drop-shadow(0 0 8px rgba(56, 189, 248, 0.9))",
         }}
         transition={{
           type: "spring",
           stiffness: 420,
           damping: 26,
           opacity: { duration: 0.12 },
+          color: { duration: 0.18 },
+          filter: { duration: 0.18 },
         }}
-        className="pointer-events-none fixed top-0 left-0 z-[9999] -mt-2 -ml-2 flex h-4 w-4 items-center justify-center text-sky-400 drop-shadow-[0_0_8px_rgba(56,189,248,0.9)] will-change-transform"
+        className="pointer-events-none fixed top-0 left-0 z-[9999] -mt-2 -ml-2 flex h-4 w-4 items-center justify-center will-change-transform"
       >
         <svg viewBox="0 0 24 24" className="h-full w-full fill-current">
           <path d="M12 1C12.5 8.5 15.5 11.5 23 12C15.5 12.5 12.5 15.5 12 23C11.5 15.5 8.5 12.5 1 12C8.5 11.5 11.5 8.5 12 1Z" />

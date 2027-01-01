@@ -1,26 +1,26 @@
 import { Project } from "@/app/projects/types";
 
 export const projectsData: Project[] = [
-  // {
-  //   title: "CINNAMON: Arabic Micro-Dialect Speech Corpus",
-  //   description:
-  //     "International research collaboration at the University of British Columbia building a multi-domain Arabic micro-dialect speech dataset by curating dialectal corpora, documenting phonological variations, and annotating audio segments in Label Studio.",
-  //   technologies: ["Label Studio", "NLP", "Speech Processing", "Arabic Corpora"],
-  //   projectLink: "",
-  //   demoLink: "",
-  //   image: "/projects/cinnamon.png",
-  //   category: "AI & Research",
-  // },
-  // {
-  //   title: "Fast-Fix Store Management & CRM System",
-  //   description:
-  //     "Led a 4-member team to engineer a customized store management platform for repair tracking, reporting, and CRM for Fast-Fix (Christiana Mall, USA), streamlining store operations and boosting customer satisfaction by 20%.",
-  //   technologies: ["CRM", "Repair Tracking", "Reporting", "Agile Methodology"],
-  //   projectLink: "",
-  //   demoLink: "",
-  //   image: "/projects/fast-fix.png",
-  //   category: "Professional",
-  // },
+  {
+    title: "CINNAMON: Arabic Micro-Dialect Speech Corpus",
+    description:
+      "International research collaboration at the University of British Columbia building a multi-domain Arabic micro-dialect speech dataset by curating dialectal corpora, documenting phonological variations, and annotating audio segments in Label Studio.",
+    technologies: ["Label Studio", "NLP", "Speech Processing", "Arabic Corpora"],
+    projectLink: "",
+    demoLink: "",
+    image: "/projects/cinnamon.png",
+    category: "AI & Research",
+  },
+  {
+    title: "Fast-Fix Store Management & CRM System",
+    description:
+      "Led a 4-member team to engineer a customized store management platform for repair tracking, reporting, and CRM for Fast-Fix (Christiana Mall, USA), streamlining store operations and boosting customer satisfaction by 20%.",
+    technologies: ["CRM", "Repair Tracking", "Reporting", "Agile Methodology"],
+    projectLink: "",
+    demoLink: "",
+    image: "/projects/fast-fix.jpeg",
+    category: "Professional",
+  },
   // {
   //   title: "ShamCash: E-Payment Mobile App",
   //   description:
